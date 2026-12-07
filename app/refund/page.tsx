@@ -4,8 +4,8 @@ export const metadata: Metadata = { title: "Refunds" };
 
 export default function RefundPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 text-sm leading-relaxed">
-      <h1 className="font-serif text-4xl">Refunds</h1>
+    <article className="mx-auto max-w-3xl px-5 py-16 text-sm leading-relaxed">
+      <h1 className="font-serif text-5xl text-navy">Refunds</h1>
       <p className="mt-4">
         You can ask for a refund before the translation file is downloaded, and within 14 days of the order date if it has not been downloaded. Once the file has been downloaded, it is not refunded.
       </p>

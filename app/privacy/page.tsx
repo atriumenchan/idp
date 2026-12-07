@@ -14,9 +14,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="font-serif text-4xl">Privacy</h1>
-      <p className="mt-3 text-sm">This page describes what Halden Licence Translation stores when you use the site.</p>
+    <article className="mx-auto max-w-3xl px-5 py-16">
+      <h1 className="font-serif text-5xl text-navy">Privacy</h1>
+      <p className="mt-3 text-sm">This page describes what International Driving Bureau stores when you use the site.</p>
       <Section title="What we collect">
         <p>If you apply, we store your email, the licence details you type, the country you are visiting, and the files you upload (licence front, licence back, and a portrait photo). If you choose a printed card, we store the shipping address. Payment card numbers are handled by Stripe, not stored on this server.</p>
       </Section>

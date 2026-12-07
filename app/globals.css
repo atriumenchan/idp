@@ -2,101 +2,161 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :focus-visible {
-  outline: 2px solid #1b6b72;
-  outline-offset: 2px;
+  outline: 2px solid #167f7b;
+  outline-offset: 3px;
 }
 
 body {
   min-height: 100vh;
-  background: #f3eee4;
-  color: #172033;
+  background: #f3efe6;
+  color: #172a3b;
 }
 
 input,
 select,
 textarea {
-  background-color: #fffdf9;
-  color: #172033;
-  border: 1px solid #e4d8c6;
-  border-radius: 0.8rem;
+  background-color: #ffffff;
+  color: #172a3b;
+  border: 1px solid #d9d6ce;
+  border-radius: 8px;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 2px solid #1b6b72;
-  outline-offset: 1px;
+  outline: none;
+  border-color: #167f7b;
+  box-shadow: 0 0 0 4px rgba(22, 127, 123, 0.12);
+}
+
+select.quiet-value {
+  color: transparent;
+}
+
+select.quiet-value option {
+  color: #1c1915;
+}
+
+.kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #167f7b;
+}
+
+.display {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.display-sm {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 2.5vw, 2.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  border-radius: 999px;
-  padding: 0.85rem 1.3rem;
-  font-size: 0.95rem;
+  gap: 0.5rem;
+  border-radius: 8px;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
   font-weight: 600;
+  letter-spacing: 0;
   line-height: 1;
-  background: #1b6b72;
-  color: #fffdf8;
-  transition: background 0.2s ease, transform 0.2s ease;
+  background: #167f7b;
+  color: #f7f4ec;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .btn:hover {
-  background: #15575d;
+  background: #116864;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -16px rgba(16, 36, 58, 0.55);
+}
+
+.btn:active {
+  transform: none;
+  box-shadow: none;
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn.hidden {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .btn.lg\:inline-flex {
+    display: inline-flex;
+  }
 }
 
 .btn-ink {
-  background: #12263c;
-  color: #fffdf8;
+  background: #10243a;
+  color: #f7f4ec;
 }
 
 .btn-ink:hover {
-  background: #1c3854;
+  background: #183650;
 }
 
 .btn-line {
   background: transparent;
-  color: #172033;
-  border: 1px solid #cbbfaa;
+  color: #10243a;
+  border: 1px solid #cfcabe;
 }
 
 .btn-line:hover {
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 .btn-gold {
-  background: #e2b34d;
-  color: #1a1408;
-  min-height: 3.5rem;
-  padding-inline: 1.75rem;
-  font-size: 1rem;
+  background: #10243a;
+  color: #f7f4ec;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
 }
 
 .btn-gold:hover {
-  background: #efc56a;
+  background: #183650;
 }
 
 .btn-ghost {
   background: transparent;
-  color: #f7f1e6;
-  border: 1px solid rgba(247, 241, 230, 0.45);
+  color: #f7f4ec;
+  border: 1px solid rgba(247, 244, 236, 0.4);
 }
 
 .btn-ghost:hover {
-  background: rgba(247, 241, 230, 0.1);
+  background: rgba(247, 244, 236, 0.08);
+  box-shadow: none;
 }
 
-.legal-note {
+.legal-note,
+.notice-warn {
   background: #f8f1dc;
-  color: #3d3422;
+  color: #6a4a10;
   border: 1px solid #e3d2a4;
 }
 
@@ -107,7 +167,7 @@ textarea:focus {
 }
 
 .notice-ok {
-  background: #e5f3ea;
+  background: #e7f3ee;
   color: #145233;
   border: 1px solid #b7dcc6;
 }
@@ -118,14 +178,28 @@ textarea:focus {
   border: 1px solid #c5d5e4;
 }
 
-.notice-warn {
-  background: #f8f1dc;
-  color: #6a4a10;
-  border: 1px solid #e3d2a4;
+.hero-in {
+  animation: rise 0.7s var(--ease) both;
 }
 
-.rise {
-  animation: rise 0.7s ease both;
+.hero-in-d1 {
+  animation-delay: 70ms;
+}
+.hero-in-d2 {
+  animation-delay: 140ms;
+}
+.hero-in-d3 {
+  animation-delay: 200ms;
+}
+.hero-in-d4 {
+  animation-delay: 260ms;
+}
+.hero-in-d5 {
+  animation-delay: 320ms;
+}
+
+.hero-photo {
+  animation: photoIn 0.9s var(--ease) both;
 }
 
 @keyframes rise {
@@ -139,10 +213,35 @@ textarea:focus {
   }
 }
 
+@keyframes photoIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+
+.reveal.from-below {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
 .faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s ease;
+  transition: grid-template-rows 0.32s var(--ease);
 }
 
 .faq-panel.open {
@@ -153,14 +252,75 @@ textarea:focus {
   overflow: hidden;
 }
 
+.faq-mark {
+  display: inline-block;
+  transition: transform 0.28s var(--ease);
+}
+
+.faq-mark.open {
+  transform: rotate(45deg);
+}
+
+.photo-frame {
+  overflow: hidden;
+}
+
+.photo-frame img {
+  transition: transform 0.9s var(--ease);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.035);
+}
+
+.price-card {
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.price-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 50px -28px rgba(16, 36, 58, 0.45);
+}
+
+.country-row {
+  transition: background-color 0.18s var(--ease), padding-left 0.18s var(--ease);
+}
+
+.country-row:hover {
+  background: #ffffff;
+  padding-left: 0.35rem;
+}
+
+.mobile-nav {
+  animation: rise 0.28s var(--ease) both;
+}
+
+@media (scripting: none) {
+  [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rise,
-  .faq-panel {
+  .hero-in,
+  .hero-photo,
+  .reveal,
+  .reveal.from-below,
+  .faq-panel,
+  .photo-frame img,
+  .price-card,
+  .mobile-nav,
+  .faq-mark {
     animation: none;
     transition: none;
+    opacity: 1;
+    transform: none;
   }
 
-  .btn:hover {
+  .btn:hover,
+  .price-card:hover {
     transform: none;
   }
 }

@@ -255,7 +255,7 @@ function ApplyWizardInner() {
       <ol className="mb-6 grid grid-cols-5 gap-2" aria-label="Steps">
         {STEPS.map((item, index) => (
           <li key={item} className="min-w-0">
-            <span className={`block h-1 rounded-full ${index <= stepIndex ? "bg-pine" : "bg-line"}`} />
+            <span className={`block h-0.5 ${index <= stepIndex ? "bg-teal" : "bg-line"}`} />
             <span className={`mt-2 block truncate text-xs ${item === step ? "font-semibold text-ink" : "text-mute"}`}>
               {index + 1}. {STEP_LABELS[item]}
             </span>
@@ -272,12 +272,12 @@ function ApplyWizardInner() {
         <fieldset>
           <legend className="font-serif text-2xl">Do you have a valid driving licence?</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <label className={`cursor-pointer rounded-2xl border px-4 py-4 ${eligible === "yes" ? "border-pine bg-ivory" : "border-line"}`}>
+            <label className={`cursor-pointer border px-4 py-5 ${eligible === "yes" ? "border-teal bg-white" : "border-line bg-white"}`}>
               <input className="sr-only" type="radio" name="eligible" checked={eligible === "yes"} onChange={() => setEligible("yes")} />
               <span className="block font-semibold">Yes</span>
               <span className="mt-1 block text-sm text-mute">The licence has not expired.</span>
             </label>
-            <label className={`cursor-pointer rounded-2xl border px-4 py-4 ${eligible === "no" ? "border-danger bg-[#f8e8e4]" : "border-line"}`}>
+            <label className={`cursor-pointer border px-4 py-5 ${eligible === "no" ? "border-danger bg-[#f8e8e4]" : "border-line bg-white"}`}>
               <input className="sr-only" type="radio" name="eligible" checked={eligible === "no"} onChange={() => setEligible("no")} />
               <span className="block font-semibold">No</span>
               <span className="mt-1 block text-sm text-mute">It is expired, or I do not have one.</span>
@@ -348,7 +348,7 @@ function ApplyWizardInner() {
               ["portrait", "Portrait photo"],
             ] as const
           ).map(([type, label]) => (
-            <div key={type} className="rounded-2xl border border-line px-4 py-4">
+            <div key={type} className="border border-dashed border-line bg-white px-4 py-4">
               <label htmlFor={type} className="text-sm font-semibold">
                 {label}
               </label>

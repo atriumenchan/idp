@@ -10,16 +10,17 @@ export default function Icon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#12263C",
-          color: "#F7F1E6",
+          background: "#10243A",
+          color: "#F7F4EC",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: 20,
+          fontSize: 11,
+          letterSpacing: 0.5,
           fontFamily: "Georgia",
         }}
       >
-        H
+        IDB
       </div>
     ),
     size,

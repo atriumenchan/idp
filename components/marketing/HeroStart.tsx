@@ -2,7 +2,9 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { COUNTRIES, findCountry, flagEmoji } from "@/lib/countries";
+import { HERO } from "@/lib/copy";
+import { CountryCode } from "@/components/marketing/CountryCode";
+import { COUNTRIES, findCountry } from "@/lib/countries";
 
 export function HeroStart() {
   const router = useRouter();
@@ -39,11 +41,11 @@ export function HeroStart() {
   }
 
   return (
-    <form onSubmit={start} className="mx-auto mt-8 max-w-3xl text-left">
-      <label htmlFor="hero-destination" className="text-sm text-ivory/90">
+    <form onSubmit={start} className="mt-8 max-w-xl">
+      <label htmlFor="hero-destination" className="text-[13px] font-medium text-navy">
         Where are you going?
       </label>
-      <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
         <div ref={box} className="relative min-w-0 flex-1">
           <input
             id="hero-destination"
@@ -52,9 +54,9 @@ export function HeroStart() {
             aria-controls="hero-destination-list"
             aria-autocomplete="list"
             autoComplete="off"
-            placeholder="Select the country"
+            placeholder="Country name"
             value={query}
-            className="h-14 w-full rounded-xl border-0 bg-white px-4 text-base text-ink shadow-none"
+            className="h-14 w-full bg-white px-4 text-base"
             onChange={(event) => {
               setQuery(event.target.value);
               setActive(0);
@@ -82,7 +84,7 @@ export function HeroStart() {
             <ul
               id="hero-destination-list"
               role="listbox"
-              className="absolute z-20 mt-2 max-h-64 w-full overflow-auto rounded-xl border border-line bg-white py-1 text-ink shadow-lift"
+              className="absolute z-20 mt-1 max-h-64 w-full overflow-auto border border-line bg-white py-1 text-ink shadow-lift"
             >
               {options.length === 0 ? (
                 <li className="px-4 py-3 text-sm text-mute">No country matches that.</li>
@@ -95,7 +97,7 @@ export function HeroStart() {
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => choose(item.country)}
                     >
-                      <span aria-hidden="true">{flagEmoji(item.code)}</span>
+                      <CountryCode code={item.code} />
                       <span>{item.country}</span>
                     </button>
                   </li>
@@ -104,16 +106,16 @@ export function HeroStart() {
             </ul>
           ) : null}
         </div>
-        <button type="submit" className="btn btn-gold sm:w-auto">
-          Get started →
+        <button type="submit" className="btn h-14 px-6 sm:w-auto">
+          Get started
         </button>
       </div>
       {error ? (
-        <p role="alert" className="mt-3 rounded-xl bg-[#3a2a14] px-3 py-2 text-sm text-[#f6e2b8]">
+        <p role="alert" className="notice-error mt-3 px-3 py-2 text-sm">
           {error}
         </p>
       ) : (
-        <p className="mt-3 text-center text-sm text-ivory/70 sm:text-left">About 2 minutes.</p>
+        <p className="mt-3 text-sm text-mute">About 2 minutes to complete the form.</p>
       )}
     </form>
   );

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CountryChecker } from "@/components/marketing/CountryChecker";
-import { COUNTRIES, flagEmoji } from "@/lib/countries";
+import { CountryCode } from "@/components/marketing/CountryCode";
+import { COUNTRIES } from "@/lib/countries";
 
 export const metadata: Metadata = {
   title: "Destinations",
@@ -13,36 +14,38 @@ type Props = { searchParams: Promise<{ destination?: string; licenceCountry?: st
 export default async function CountriesPage({ searchParams }: Props) {
   const query = await searchParams;
   return (
-    <article className="mx-auto max-w-6xl px-4 py-14">
-      <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sand">Country checker</p>
-          <h1 className="mt-2 font-serif text-5xl leading-tight">Destinations</h1>
-          <p className="mt-4 text-lg leading-relaxed text-mute">
-            Pick the country that issued your licence and the place you are visiting. Nothing in this list says the Halden translation is accepted there. Official rules still need a checked source.
-          </p>
+    <article>
+      <header className="border-b border-line bg-white">
+        <div className="mx-auto grid max-w-site items-start gap-10 px-5 py-16 lg:grid-cols-2 lg:py-20">
+          <div>
+            <p className="kicker">Country checker</p>
+            <h1 className="mt-4 font-serif text-6xl leading-[0.95] text-navy">Destinations</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-mute">
+              Pick the country that issued your licence and the place you are visiting. Nothing in this list says the translation is accepted there. Official rules still need a checked source.
+            </p>
+          </div>
+          <div className="border border-line bg-ivory p-6">
+            <CountryChecker idPrefix="page" initialDestination={query.destination} initialLicence={query.licenceCountry} />
+          </div>
         </div>
-        <div className="rounded-[28px] border border-line bg-card p-5 shadow-lift">
-          <CountryChecker idPrefix="page" initialDestination={query.destination} initialLicence={query.licenceCountry} />
-        </div>
+      </header>
+      <div className="mx-auto max-w-site px-5 py-14">
+        <h2 className="font-serif text-4xl text-navy">Directory</h2>
+        <ul className="mt-6 border-t border-line">
+          {COUNTRIES.map((item) => (
+            <li key={item.code} className="border-b border-line">
+              <Link
+                href={`/countries?destination=${encodeURIComponent(item.country)}`}
+                className="grid grid-cols-[auto_1fr_auto] items-center gap-4 py-4 hover:bg-white"
+              >
+                <CountryCode code={item.code} />
+                <span className="font-serif text-2xl text-navy">{item.country}</span>
+                <span className="text-xs uppercase tracking-[0.14em] text-mute">{item.verified ? "Verified" : "Not verified"}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-      <h2 className="mt-14 font-serif text-3xl">Directory</h2>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {COUNTRIES.map((item) => (
-          <li key={item.code}>
-            <Link
-              href={`/countries?destination=${encodeURIComponent(item.country)}`}
-              className="block rounded-3xl border border-line bg-card px-4 py-4 transition hover:border-pine"
-            >
-              <span className="text-2xl" aria-hidden="true">
-                {flagEmoji(item.code)}
-              </span>
-              <span className="mt-2 block font-serif text-xl">{item.country}</span>
-              <span className="mt-1 block text-sm text-mute">{item.verified ? "Verified" : "Not verified"}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </article>
   );
 }

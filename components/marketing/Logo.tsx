@@ -1,10 +1,12 @@
-export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
+export function LogoMark({ className = "h-10 w-10", light = false }: { className?: string; light?: boolean }) {
   return (
     <span
-      className={`grid place-items-center rounded-xl bg-navy font-serif text-lg leading-none text-ivory ${className}`}
+      className={`grid place-items-center border font-sans text-[11px] font-semibold tracking-[0.14em] ${
+        light ? "border-ivory/40 bg-transparent text-ivory" : "border-navy bg-navy text-ivory"
+      } ${className}`}
       aria-hidden="true"
     >
-      H
+      IDB
     </span>
   );
 }

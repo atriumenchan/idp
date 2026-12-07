@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import { CookieNotice } from "@/components/marketing/CookieNotice";
 import { CurrencyProvider } from "@/components/marketing/CurrencyProvider";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
@@ -7,8 +7,12 @@ import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { PRODUCT_DESCRIPTION, PRODUCT_FULL_NAME } from "@/lib/copy";
 import "./globals.css";
 
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif" });
-const sans = Outfit({ subsets: ["latin"], variable: "--font-sans" });
+const serif = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -30,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${serif.variable} ${sans.variable} bg-paper font-sans text-ink antialiased`}>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-pine focus:px-3 focus:py-2 focus:text-pine2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-navy focus:px-3 focus:py-2 focus:text-ivory"
         >
           Skip to content
         </a>

@@ -41,8 +41,9 @@ export default async function OrderPage({ params, searchParams }: Params) {
   const waiting = query.paid === "1" && order.status !== "ready" && order.status !== "shipped" && !latest;
 
   return (
-    <article className="mx-auto max-w-xl px-4 py-12">
-      <h1 className="font-serif text-4xl">{PRODUCT_NAME}</h1>
+    <article className="mx-auto max-w-xl px-5 py-16">
+      <p className="kicker">{PRODUCT_NAME}</p>
+      <h1 className="mt-3 font-serif text-5xl text-navy">Your order</h1>
       <p className="mt-3 text-sm">Order {order.id}</p>
       <p className="mt-2 text-sm">Status: {order.status.replaceAll("_", " ")}</p>
       <p className="mt-2 text-sm">

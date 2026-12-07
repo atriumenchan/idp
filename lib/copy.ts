@@ -1,5 +1,6 @@
-export const PRODUCT_NAME = "Halden";
-export const PRODUCT_FULL_NAME = "Halden Licence Translation";
+export const PRODUCT_NAME = "International Driving Bureau";
+export const PRODUCT_SHORT = "IDB";
+export const PRODUCT_FULL_NAME = "International Driving Bureau";
 
 export const PRODUCT_DESCRIPTION =
   "A multilingual translation of your valid driving licence, prepared so other people can read your details while you are abroad.";
@@ -9,7 +10,8 @@ export const BUY_NOTICE =
 
 export const HERO = {
   kicker: "Private licence translation",
-  headline: "International driving documentation in minutes.",
+  headline: "Take your drive",
+  emphasis: "beyond borders.",
   time: "About 2 minutes.",
 };
 
@@ -60,12 +62,12 @@ export const STEPS = [
 
 export const FAQS = [
   {
-    q: "What does Halden actually prepare?",
+    q: "What does the Bureau actually prepare?",
     a: "A multilingual translation of the details on your valid driving licence, so someone who does not read that language can see your name, dates, class, and licence number. You receive a digital PDF. A printed card is optional.",
   },
   {
     q: "Is this an official driving document?",
-    a: "No. An International Driving Permit is a different document, issued by an authorised body in the country that issued your licence. Halden does not issue that document, is not a government office, and is not an automobile club. The translation does not give you the right to drive.",
+    a: "No. An International Driving Permit is a different document, issued by an authorised body in the country that issued your licence. International Driving Bureau does not issue that document, is not a government office, and is not an automobile club. The translation does not give you the right to drive.",
   },
   {
     q: "Do I still need my original licence?",

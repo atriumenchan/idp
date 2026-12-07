@@ -4,8 +4,8 @@ export const metadata: Metadata = { title: "Shipping" };
 
 export default function ShippingPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 text-sm leading-relaxed">
-      <h1 className="font-serif text-4xl">Shipping</h1>
+    <article className="mx-auto max-w-3xl px-5 py-16 text-sm leading-relaxed">
+      <h1 className="font-serif text-5xl text-navy">Shipping</h1>
       <p className="mt-4">
         Digital files are not shipped. A download link is emailed after payment is confirmed, and the same file is available from the order page.
       </p>

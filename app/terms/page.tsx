@@ -4,10 +4,10 @@ export const metadata: Metadata = { title: "Terms" };
 
 export default function TermsPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 text-sm leading-relaxed">
-      <h1 className="font-serif text-4xl">Terms</h1>
+    <article className="mx-auto max-w-3xl px-5 py-16 text-sm leading-relaxed">
+      <h1 className="font-serif text-5xl text-navy">Terms</h1>
       <p className="mt-4">
-        Halden Licence Translation is a private service. By placing an order you ask us to prepare a multilingual translation of the driving licence details you submit. You confirm that the licence is yours and that the details are accurate.
+        International Driving Bureau is a private service. By placing an order you ask us to prepare a multilingual translation of the driving licence details you submit. You confirm that the licence is yours and that the details are accurate.
       </p>
       <p className="mt-3">You are responsible for checking the rules at your destination.</p>
       <p className="mt-3">
