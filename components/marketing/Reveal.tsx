@@ -1,17 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
 type Tag = "div" | "article" | "li" | "section";
-
-const tags = {
-  div: motion.div,
-  article: motion.article,
-  li: motion.li,
-  section: motion.section,
-};
 
 export function Reveal({
   children,
@@ -25,17 +18,19 @@ export function Reveal({
   as?: Tag;
 }) {
   const reduce = useReducedMotion();
-  const Tag = tags[as];
-  const props: HTMLMotionProps<Tag> = reduce
+  const props = reduce
     ? { className }
     : {
         className,
         variants: fadeUp,
-        initial: "hidden",
-        whileInView: "show",
+        initial: "hidden" as const,
+        whileInView: "show" as const,
         viewport: viewportOnce,
-        transition: { delay: delay / 1000, duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+        transition: { delay: delay / 1000, duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
       };
 
-  return <Tag {...props}>{children}</Tag>;
+  if (as === "article") return <motion.article {...props}>{children}</motion.article>;
+  if (as === "li") return <motion.li {...props}>{children}</motion.li>;
+  if (as === "section") return <motion.section {...props}>{children}</motion.section>;
+  return <motion.div {...props}>{children}</motion.div>;
 }
