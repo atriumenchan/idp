@@ -34,10 +34,10 @@ export function SiteHeader() {
   return (
     <header
       className={`sticky top-0 z-40 transition-colors duration-300 ${
-        overlay ? "border-b border-transparent bg-transparent" : "border-b border-[#1c1915]/10 bg-[#f3efe6]/90 backdrop-blur-md"
+        overlay ? "border-b border-transparent bg-transparent" : "border-b border-[#0E1B2E]/10 bg-[#F4F6FB]/90 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-[4.5rem] max-w-site items-center justify-between gap-6 px-5">
+      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <LogoMark light={overlay} />
           <span className="leading-none">
@@ -105,7 +105,7 @@ export function SiteHeader() {
             exit={reduce ? undefined : { height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="mx-auto flex max-w-site flex-col gap-1 px-5 py-6">
+            <div className="shell flex flex-col gap-1 py-6">
               {LINKS.map(([label, href], index) => (
                 <motion.div
                   key={href}

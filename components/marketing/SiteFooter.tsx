@@ -6,7 +6,7 @@ import { PRODUCT_FULL_NAME } from "@/lib/copy";
 export function SiteFooter() {
   return (
     <footer className="bg-navy text-ivory">
-      <div className="mx-auto grid max-w-site gap-12 px-5 py-16 md:grid-cols-12">
+      <div className="shell grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="flex items-center gap-3">
             <LogoMark light />
@@ -36,9 +36,11 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 px-5 py-6 text-center">
-        <FooterNotice />
-        <p className="mt-3 text-xs tracking-wide text-ivory/45">© {new Date().getFullYear()} {PRODUCT_FULL_NAME}</p>
+      <div className="border-t border-white/10 py-6">
+        <div className="shell text-center">
+          <FooterNotice />
+          <p className="mt-3 text-xs tracking-wide text-ivory/45">© {new Date().getFullYear()} {PRODUCT_FULL_NAME}</p>
+        </div>
       </div>
     </footer>
   );

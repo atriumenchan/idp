@@ -1,45 +1,27 @@
-"use client";
-
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const FRAMES = [
-  { src: "/images/idb/coast-road.jpg", alt: "", className: "w-[78vw] sm:w-[46vw]" },
-  { src: "/images/idb/night-drive.jpg", alt: "A road at night, seen from the driver's seat", className: "w-[62vw] sm:w-[34vw]" },
-  { src: "/images/airport-dusk.jpg", alt: "", className: "w-[70vw] sm:w-[40vw]" },
-  { src: "/images/idb/terminal.jpg", alt: "", className: "w-[64vw] sm:w-[32vw]" },
+  {
+    src: "/images/idb/coast-road.jpg",
+    alt: "A van on a desert road between red cliffs",
+    frame: "lg:col-span-7 lg:h-[32rem]",
+    focus: "object-[center_62%]",
+  },
+  {
+    src: "/images/idb/night-drive.jpg",
+    alt: "A road at night, seen from the driver's seat",
+    frame: "lg:col-span-5 lg:h-[24rem]",
+    focus: "object-center",
+  },
 ];
 
 export function FilmRow() {
-  const track = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      if (!track.current) return;
-      gsap.to(track.current, {
-        x: () => -(track.current!.scrollWidth - window.innerWidth + 48),
-        ease: "none",
-        scrollTrigger: {
-          trigger: track.current.parentElement,
-          start: "top 80%",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      });
-    });
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <div className="overflow-hidden bg-[#f3efe6]">
-      <div ref={track} className="flex w-max gap-3 px-5 py-2">
+    <div className="shell pb-2">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-12 lg:items-end">
         {FRAMES.map((frame) => (
-          <figure key={frame.src} className={`relative h-[58vh] min-h-[280px] shrink-0 overflow-hidden ${frame.className}`}>
-            <Image src={frame.src} alt={frame.alt} fill sizes="80vw" quality={90} className="object-cover" />
+          <figure key={frame.src} className={`relative h-72 overflow-hidden rounded-[1.25rem] sm:h-80 ${frame.frame}`}>
+            <Image src={frame.src} alt={frame.alt} fill sizes="(min-width: 768px) 60vw, 100vw" quality={90} className={`object-cover ${frame.focus}`} />
           </figure>
         ))}
       </div>

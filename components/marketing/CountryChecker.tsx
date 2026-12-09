@@ -27,23 +27,23 @@ function CountrySelect({
   const selected = options.find((item) => item.country === value);
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="block text-[13px] font-medium leading-none text-[#1c1915]">
+      <label htmlFor={id} className="block text-[13px] font-medium leading-none text-[#0E1B2E]">
         {label}
       </label>
       <div className="relative mt-2.5">
         <div className="pointer-events-none absolute inset-y-0 left-4 right-11 flex items-center">
           {selected ? <CountryCode code={selected.code} /> : <span className="w-7 shrink-0" />}
-          <span className="mx-3 h-4 w-px shrink-0 bg-[#1c1915]/15" />
-          <span className="truncate text-[15px] leading-none text-[#1c1915]">{selected?.country}</span>
+          <span className="mx-3 h-4 w-px shrink-0 bg-[#0E1B2E]/15" />
+          <span className="truncate text-[15px] leading-none text-[#0E1B2E]">{selected?.country}</span>
         </div>
-        <select id={id} value={value} onChange={(event) => onChange(event.target.value)} className="quiet-value h-[3.25rem] w-full appearance-none rounded-lg border border-[#1c1915]/15 bg-white pl-4 pr-11">
+        <select id={id} value={value} onChange={(event) => onChange(event.target.value)} className="quiet-value h-[3.25rem] w-full appearance-none rounded-lg border border-[#0E1B2E]/15 bg-white pl-4 pr-11">
           {options.map((item) => (
             <option key={item.code} value={item.country}>
               {item.country}
             </option>
           ))}
         </select>
-        <svg viewBox="0 0 12 12" aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-[#1c1915]/70">
+        <svg viewBox="0 0 12 12" aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-[#0E1B2E]/70">
           <path d="M2.25 4.5 6 8.25 9.75 4.5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
@@ -91,7 +91,7 @@ export function CountryChecker({
   return (
     <form className="space-y-4" onSubmit={onSubmit}>
       <div>
-        <label htmlFor={`${idPrefix}-search`} className="block text-[13px] font-medium leading-none text-[#1c1915]">
+        <label htmlFor={`${idPrefix}-search`} className="block text-[13px] font-medium leading-none text-[#0E1B2E]">
           Search the list
         </label>
         <input
@@ -101,7 +101,7 @@ export function CountryChecker({
             setQuery(event.target.value);
             setResult(false);
           }}
-          className="mt-2.5 h-[3.25rem] w-full rounded-lg border border-[#1c1915]/15 px-4 text-[15px]"
+          className="mt-2.5 h-[3.25rem] w-full rounded-lg border border-[#0E1B2E]/15 px-4 text-[15px]"
           placeholder="France, Japan, AE…"
         />
       </div>

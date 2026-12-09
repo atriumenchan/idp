@@ -69,7 +69,7 @@ export function PriceTable() {
             <motion.article
               key={delivery}
               className={`flex flex-col border px-6 py-9 sm:px-8 ${
-                featured ? "border-[#1c1915] bg-[#1c1915] text-[#f3efe6]" : "border-[#1c1915]/15 bg-[#f3efe6] text-[#1c1915]"
+                featured ? "border-[#0E1B2E] bg-[#0E1B2E] text-[#F4F6FB]" : "border-[#0E1B2E]/15 bg-[#F4F6FB] text-[#0E1B2E]"
               }`}
               variants={fadeUp}
               initial={reduce ? false : "hidden"}

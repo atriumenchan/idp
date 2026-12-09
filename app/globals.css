@@ -7,22 +7,22 @@
 }
 
 :focus-visible {
-  outline: 2px solid #167f7b;
+  outline: 2px solid #4c57e8;
   outline-offset: 3px;
 }
 
 body {
   min-height: 100vh;
-  background: #f3efe6;
-  color: #172a3b;
+  background: #f4f6fb;
+  color: #0e1b2e;
 }
 
 input,
 select,
 textarea {
   background-color: #ffffff;
-  color: #172a3b;
-  border: 1px solid #d9d6ce;
+  color: #0e1b2e;
+  border: 1px solid #d5deea;
   border-radius: 8px;
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
@@ -31,8 +31,8 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: #167f7b;
-  box-shadow: 0 0 0 4px rgba(22, 127, 123, 0.12);
+  border-color: #4c57e8;
+  box-shadow: 0 0 0 4px rgba(76, 87, 232, 0.16);
 }
 
 select.quiet-value {
@@ -40,7 +40,24 @@ select.quiet-value {
 }
 
 select.quiet-value option {
-  color: #1c1915;
+  color: #0e1b2e;
+}
+
+.shell {
+  width: min(100% - 2.5rem, 1240px);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    width: min(100% - 4rem, 1240px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .shell {
+    width: min(100% - 6rem, 1240px);
+  }
 }
 
 .kicker {
@@ -48,7 +65,7 @@ select.quiet-value option {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #167f7b;
+  color: #4c57e8;
 }
 
 .display {
@@ -79,15 +96,15 @@ select.quiet-value option {
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1;
-  background: #167f7b;
-  color: #f7f4ec;
+  background: #4c57e8;
+  color: #f7f8fc;
   transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .btn:hover {
-  background: #116864;
+  background: #3b45d4;
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px -16px rgba(16, 36, 58, 0.55);
+  box-shadow: 0 10px 22px -16px rgba(10, 18, 32, 0.45);
 }
 
 .btn:active {
@@ -113,18 +130,18 @@ select.quiet-value option {
 }
 
 .btn-ink {
-  background: #10243a;
-  color: #f7f4ec;
+  background: #0a1220;
+  color: #f7f8fc;
 }
 
 .btn-ink:hover {
-  background: #183650;
+  background: #16243a;
 }
 
 .btn-line {
   background: transparent;
-  color: #10243a;
-  border: 1px solid #cfcabe;
+  color: #0a1220;
+  border: 1px solid #d5deea;
 }
 
 .btn-line:hover {
@@ -132,24 +149,24 @@ select.quiet-value option {
 }
 
 .btn-gold {
-  background: #10243a;
-  color: #f7f4ec;
+  background: #0a1220;
+  color: #f7f8fc;
   min-height: 3.25rem;
   padding-inline: 1.5rem;
 }
 
 .btn-gold:hover {
-  background: #183650;
+  background: #16243a;
 }
 
 .btn-ghost {
   background: transparent;
-  color: #f7f4ec;
-  border: 1px solid rgba(247, 244, 236, 0.4);
+  color: #f7f8fc;
+  border: 1px solid rgba(244, 246, 251, 0.4);
 }
 
 .btn-ghost:hover {
-  background: rgba(247, 244, 236, 0.08);
+  background: rgba(244, 246, 251, 0.08);
   box-shadow: none;
 }
 

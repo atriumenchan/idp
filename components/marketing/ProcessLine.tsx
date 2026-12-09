@@ -10,7 +10,7 @@ export function ProcessLine() {
       <motion.path
         d="M16 8 C16 80, 16 140, 16 200 C16 270, 16 330, 16 392"
         fill="none"
-        stroke="#10243A"
+        stroke="#0A1220"
         strokeOpacity="0.18"
         strokeWidth="1.5"
         initial={reduce ? false : { pathLength: 0 }}

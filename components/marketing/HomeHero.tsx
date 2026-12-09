@@ -52,7 +52,7 @@ export function HomeHero() {
       <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/25 to-navy/70" />
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-site flex-col justify-end px-5 pb-12 pt-28 lg:justify-center lg:pb-20">
         <motion.p
-          className="kicker text-[#8ec9c6]"
+          className="kicker text-[#C9D2FF]"
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: easeOut }}
@@ -108,7 +108,7 @@ export function HomeHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.18, ease: easeOut }}
         >
-          <EligibilityForm />
+          <EligibilityForm showPoints={false} />
         </motion.div>
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm leading-6 text-ivory/75">
           {POINTS.map((item, index) => (
