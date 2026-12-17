@@ -9,6 +9,9 @@ const config: Config = {
         paper: "#F4F6FB",
         card: "#FFFFFF",
         line: "#D5DEEA",
+        brand: "#4C57E8",
+        tint: "#EEF0FF",
+        soft: "#3E4E63",
         pine: "#4C57E8",
         pine2: "#F4F6FB",
         sand: "#5A6A80",
@@ -30,7 +33,7 @@ const config: Config = {
         lift: "0 22px 50px -28px rgba(16, 36, 58, 0.45)",
       },
       maxWidth: {
-        site: "1240px",
+        site: "1200px",
       },
     },
   },

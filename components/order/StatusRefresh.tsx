@@ -9,5 +9,9 @@ export function StatusRefresh({ active }: { active: boolean }) {
     return () => window.clearTimeout(timer);
   }, [active]);
   if (!active) return null;
-  return <p className="text-sm">Payment is confirmed. This page will refresh when the file is ready.</p>;
+  return (
+    <p className="alert" role="status">
+      Payment is confirmed. This page will refresh when the file is ready.
+    </p>
+  );
 }

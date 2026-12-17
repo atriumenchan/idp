@@ -30,10 +30,10 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-3">
-      <label htmlFor="password" className="text-sm font-medium">Password</label>
-      <input id="password" name="password" type="password" required className="mt-1 w-full rounded-md border border-line px-3 py-2" />
+      <label htmlFor="password" className="label">Password</label>
+      <input id="password" name="password" type="password" required className="mt-1.5 w-full" />
       {error ? <p role="alert" className="text-sm text-red-800">{error}</p> : null}
-      <button type="submit" disabled={busy} className="rounded-md bg-pine px-4 py-2 text-sm text-pine2 disabled:opacity-60">
+      <button type="submit" disabled={busy} className="btn btn--primary">
         {busy ? "Checking…" : "Sign in"}
       </button>
     </form>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function LookupForm() {
+export default function LookupForm() {
   const [status, setStatus] = useState("");
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -12,6 +12,7 @@ export function LookupForm() {
     event.preventDefault();
     setBusy(true);
     setError("");
+    setStatus("");
     setDownloadUrl(null);
     const form = new FormData(event.currentTarget);
     const res = await fetch("/api/orders/lookup", {
@@ -25,28 +26,32 @@ export function LookupForm() {
       setError(data.error || "No order found");
       return;
     }
-    setStatus(data.status || "");
+    setStatus((data.status || "").replaceAll("_", " "));
     setDownloadUrl(data.downloadUrl || null);
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-6 space-y-3">
-      <div>
-        <label htmlFor="orderId" className="text-sm font-medium">Order id</label>
-        <input id="orderId" name="orderId" required className="mt-1 w-full rounded-md border border-line px-3 py-2" />
-      </div>
-      <div>
-        <label htmlFor="email" className="text-sm font-medium">Email</label>
-        <input id="email" name="email" type="email" required className="mt-1 w-full rounded-md border border-line px-3 py-2" />
-      </div>
-      {error ? <p role="alert" className="notice-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
-      {status ? <p className="notice-info rounded-xl px-3 py-2 text-sm">Status: {status.replaceAll("_", " ")}</p> : null}
+    <form className="panel form" onSubmit={onSubmit}>
+      <label className="field">
+        <span>Order id</span>
+        <input name="orderId" required autoComplete="off" />
+      </label>
+      <label className="field">
+        <span>Email</span>
+        <input name="email" type="email" required autoComplete="email" />
+      </label>
+      {error ? (
+        <p role="alert" className="alert">
+          {error}
+        </p>
+      ) : null}
+      {status ? <p className="note">Status: {status}</p> : null}
       {downloadUrl ? (
-        <a className="inline-flex text-sm underline" href={downloadUrl}>
+        <a className="btn btn--primary" href={downloadUrl}>
           Download translation
         </a>
       ) : null}
-      <button type="submit" disabled={busy} className="btn">
+      <button type="submit" className="btn btn--primary" disabled={busy}>
         {busy ? "Checking…" : "Check order"}
       </button>
     </form>

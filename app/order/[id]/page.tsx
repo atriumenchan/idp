@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHead from "@/components/PageHead";
 import { StatusRefresh } from "@/components/order/StatusRefresh";
-import { authorizeOrder } from "@/lib/orders";
 import { formatMoney } from "@/lib/currencies";
-import { PRODUCT_NAME } from "@/lib/copy";
+import { authorizeOrder } from "@/lib/orders";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Order" };
@@ -23,17 +23,29 @@ export default async function OrderPage({ params, searchParams }: Params) {
   }
 
   if (dbError) {
-    return <p className="mx-auto max-w-xl px-4 py-16 text-sm">{dbError}</p>;
+    return (
+      <section className="section">
+        <div className="wrap form-narrow">
+          <p role="alert" className="alert">
+            {dbError}
+          </p>
+        </div>
+      </section>
+    );
   }
+
   if (!order) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-16 text-sm">
-        <h1 className="font-serif text-3xl">Order</h1>
-        <p className="mt-3">Open the link from your email, or look the order up with the email you used.</p>
-        <Link className="mt-3 inline-flex underline" href="/order/lookup">
-          Check an order
-        </Link>
-      </div>
+      <>
+        <PageHead title="Order" lead="Open the link from your email, or look the order up with the email you used." />
+        <section className="section">
+          <div className="wrap form-narrow">
+            <Link className="btn btn--primary" href="/order/lookup">
+              Check an order
+            </Link>
+          </div>
+        </section>
+      </>
     );
   }
 
@@ -41,22 +53,40 @@ export default async function OrderPage({ params, searchParams }: Params) {
   const waiting = query.paid === "1" && order.status !== "ready" && order.status !== "shipped" && !latest;
 
   return (
-    <article className="mx-auto max-w-xl px-5 py-16">
-      <p className="kicker">{PRODUCT_NAME}</p>
-      <h1 className="mt-3 font-serif text-5xl text-navy">Your order</h1>
-      <p className="mt-3 text-sm">Order {order.id}</p>
-      <p className="mt-2 text-sm">Status: {order.status.replaceAll("_", " ")}</p>
-      <p className="mt-2 text-sm">
-        {formatMoney(order.amountCents, order.currency)} · {order.validityYears} {order.validityYears === 1 ? "year" : "years"}
-      </p>
-      <StatusRefresh active={waiting || order.status === "paid"} />
-      {latest ? (
-        <a className="btn mt-6" href={`/api/orders/${order.id}/download?token=${encodeURIComponent(token)}`}>
-          Download translation
-        </a>
-      ) : (
-        <p className="mt-6 text-sm">The file is not ready yet.</p>
-      )}
-    </article>
+    <>
+      <PageHead title="Your order" lead="The digital file appears here after payment is confirmed, and the same link is emailed." />
+      <section className="section">
+        <div className="wrap form-narrow">
+          <div className="panel">
+            <dl className="review">
+              <div>
+                <dt>Order</dt>
+                <dd>{order.id}</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>{order.status.replaceAll("_", " ")}</dd>
+              </div>
+              <div>
+                <dt>Package</dt>
+                <dd>
+                  {formatMoney(order.amountCents, order.currency)} · {order.validityYears} {order.validityYears === 1 ? "year" : "years"}
+                </dd>
+              </div>
+            </dl>
+            <div className="wizard__nav">
+              <StatusRefresh active={waiting || order.status === "paid"} />
+              {latest ? (
+                <a className="btn btn--primary" href={`/api/orders/${order.id}/download?token=${encodeURIComponent(token)}`}>
+                  Download translation
+                </a>
+              ) : (
+                <p className="note">The file is not ready yet.</p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

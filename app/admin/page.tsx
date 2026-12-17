@@ -16,37 +16,37 @@ export default async function AdminPage() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-serif text-3xl">Orders</h1>
+        <h1 className="h2">Orders</h1>
         <div className="flex gap-3 text-sm">
-          <a className="underline" href="/api/admin/export">Export CSV</a>
+          <a className="link" href="/api/admin/export">Export CSV</a>
           <form action="/api/admin/logout" method="post">
-            <button className="underline" type="submit">
+            <button className="link" type="submit">
               Sign out
             </button>
           </form>
         </div>
       </div>
       {dbError ? <p className="mt-4 text-sm">{dbError}</p> : null}
-      <div className="mt-6 overflow-x-auto">
+      <div className="card mt-6 overflow-x-auto px-5 py-2">
         <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-line">
-              <th className="py-2 pr-3">Created</th>
-              <th className="py-2 pr-3">Email</th>
-              <th className="py-2 pr-3">Status</th>
-              <th className="py-2 pr-3">Amount</th>
-              <th className="py-2">Order</th>
+            <tr className="border-b border-line/70 last:border-0">
+              <th className="py-3 text-xs font-semibold uppercase tracking-[0.1em] text-mute pr-3">Created</th>
+              <th className="py-3 text-xs font-semibold uppercase tracking-[0.1em] text-mute pr-3">Email</th>
+              <th className="py-3 text-xs font-semibold uppercase tracking-[0.1em] text-mute pr-3">Status</th>
+              <th className="py-3 text-xs font-semibold uppercase tracking-[0.1em] text-mute pr-3">Amount</th>
+              <th className="py-3 text-xs font-semibold uppercase tracking-[0.1em] text-mute">Order</th>
             </tr>
           </thead>
           <tbody>
             {orders.map((order) => (
               <tr key={order.id} className="border-b border-line">
-                <td className="py-2 pr-3">{order.createdAt.toISOString().slice(0, 10)}</td>
-                <td className="py-2 pr-3">{order.email}</td>
-                <td className="py-2 pr-3">{order.status}</td>
-                <td className="py-2 pr-3">{formatMoney(order.amountCents, order.currency)}</td>
-                <td className="py-2">
-                  <Link className="underline" href={`/admin/orders/${order.id}`}>
+                <td className="py-3 pr-3">{order.createdAt.toISOString().slice(0, 10)}</td>
+                <td className="py-3 pr-3">{order.email}</td>
+                <td className="py-3 pr-3">{order.status}</td>
+                <td className="py-3 pr-3">{formatMoney(order.amountCents, order.currency)}</td>
+                <td className="py-3">
+                  <Link className="link" href={`/admin/orders/${order.id}`}>
                     Open
                   </Link>
                 </td>

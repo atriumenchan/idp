@@ -1,3 +1,11 @@
 export default function Loading() {
-  return <p className="mx-auto max-w-5xl px-4 py-16 text-sm">Loading…</p>;
+  return (
+    <section className="section">
+      <div className="wrap">
+        <p role="status" className="note">
+          Loading…
+        </p>
+      </div>
+    </section>
+  );
 }

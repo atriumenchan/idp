@@ -5,8 +5,8 @@ export const metadata: Metadata = { title: "Operator sign in" };
 
 export default function AdminLoginPage() {
   return (
-    <article className="mx-auto max-w-sm">
-      <h1 className="font-serif text-3xl">Operator sign in</h1>
+    <article className="card mx-auto max-w-sm p-6 shadow-lift sm:p-8">
+      <h1 className="h3">Operator sign in</h1>
       <LoginForm />
     </article>
   );

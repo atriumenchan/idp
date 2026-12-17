@@ -1,30 +1,22 @@
 import type { Metadata } from "next";
-import { ApplyWizard } from "@/components/forms/ApplyWizard";
+import { Suspense } from "react";
+import ApplyWizard from "@/components/ApplyWizard";
 
 export const metadata: Metadata = { title: "Apply" };
 
-export default function ApplyPage() {
+export default function Page() {
   return (
-    <article className="bg-white">
-      <div className="mx-auto grid max-w-site gap-10 px-5 py-14 lg:grid-cols-[0.8fr_1.2fr] lg:py-16">
+    <section className="section">
+      <div className="wrap split split--faq">
         <div>
-          <p className="kicker">Application</p>
-          <h1 className="mt-4 font-serif text-5xl leading-[0.95] text-navy">Start your translation</h1>
-          <p className="mt-4 text-base leading-relaxed text-mute">
-            Confirm the licence is valid, enter the details printed on it, upload three files, choose a package, then review. The first save is stored on the server.
-          </p>
-          <ol className="mt-8 space-y-3 text-sm text-mute">
-            <li>01 — Eligibility</li>
-            <li>02 — Details on the licence</li>
-            <li>03 — Front, back, and a portrait</li>
-            <li>04 — File, or file and card</li>
-            <li>05 — Review, then payment</li>
-          </ol>
+          <h1>Start your translation</h1>
+          <p className="lead">Confirm the licence is valid, enter the details printed on it, upload three files, choose a package, then review.</p>
+          <p className="disclaimer">This prepares a private translation. It is not an International Driving Permit.</p>
         </div>
-        <div className="border border-line bg-ivory p-5 sm:p-8">
+        <Suspense fallback={<p className="note">Loading the application…</p>}>
           <ApplyWizard />
-        </div>
+        </Suspense>
       </div>
-    </article>
+    </section>
   );
 }

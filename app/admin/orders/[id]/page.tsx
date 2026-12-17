@@ -25,24 +25,24 @@ export default async function AdminOrderPage({ params }: Params) {
   return (
     <article>
       <p className="text-sm">
-        <Link className="underline" href="/admin">
+        <Link className="link" href="/admin">
           All orders
         </Link>
       </p>
-      <h1 className="mt-2 font-serif text-3xl">{order.email}</h1>
+      <h1 className="h2 mt-2 break-all">{order.email}</h1>
       <p className="mt-2 text-sm">
         {order.status} · {order.plan} · {formatMoney(order.amountCents, order.currency)}
       </p>
       {order.applicant ? (
-        <dl className="mt-6 grid gap-2 text-sm sm:grid-cols-2">
-          <div><dt className="font-medium">Name</dt><dd>{order.applicant.fullName}</dd></div>
-          <div><dt className="font-medium">Date of birth</dt><dd>{day(order.applicant.dob)}</dd></div>
-          <div><dt className="font-medium">Licence country</dt><dd>{order.applicant.licenceCountry}</dd></div>
-          <div><dt className="font-medium">Destination</dt><dd>{order.destinationCountry}</dd></div>
-          <div><dt className="font-medium">Licence number</dt><dd>{order.applicant.licenceNumber}</dd></div>
-          <div><dt className="font-medium">Class</dt><dd>{order.applicant.licenceClass}</dd></div>
-          <div><dt className="font-medium">Issued</dt><dd>{day(order.applicant.issueDate)}</dd></div>
-          <div><dt className="font-medium">Expiry</dt><dd>{day(order.applicant.expiryDate)}</dd></div>
+        <dl className="card mt-6 grid gap-4 p-6 text-sm sm:grid-cols-2">
+          <div><dt className="text-xs text-mute">Name</dt><dd>{order.applicant.fullName}</dd></div>
+          <div><dt className="text-xs text-mute">Date of birth</dt><dd>{day(order.applicant.dob)}</dd></div>
+          <div><dt className="text-xs text-mute">Licence country</dt><dd>{order.applicant.licenceCountry}</dd></div>
+          <div><dt className="text-xs text-mute">Destination</dt><dd>{order.destinationCountry}</dd></div>
+          <div><dt className="text-xs text-mute">Licence number</dt><dd>{order.applicant.licenceNumber}</dd></div>
+          <div><dt className="text-xs text-mute">Class</dt><dd>{order.applicant.licenceClass}</dd></div>
+          <div><dt className="text-xs text-mute">Issued</dt><dd>{day(order.applicant.issueDate)}</dd></div>
+          <div><dt className="text-xs text-mute">Expiry</dt><dd>{day(order.applicant.expiryDate)}</dd></div>
         </dl>
       ) : (
         <p className="mt-4 text-sm">No applicant details yet.</p>
@@ -52,18 +52,18 @@ export default async function AdminOrderPage({ params }: Params) {
           Ship to {order.shipName}, {order.shipLine1} {order.shipLine2}, {order.shipCity} {order.shipRegion} {order.shipPostal}, {order.shipCountry}
         </p>
       ) : null}
-      <h2 className="mt-8 font-serif text-2xl">Files</h2>
+      <h2 className="h3 mt-8">Files</h2>
       <ul className="mt-2 space-y-1 text-sm">
         {order.uploads.map((upload) => (
           <li key={upload.id}>
-            <a className="underline" href={`/api/admin/orders/${order.id}/file?type=${upload.type}`}>
+            <a className="link" href={`/api/admin/orders/${order.id}/file?type=${upload.type}`}>
               {upload.type}
             </a>
           </li>
         ))}
         {order.documents[0] ? (
           <li>
-            <a className="underline" href={`/api/admin/orders/${order.id}/file?type=pdf`}>
+            <a className="link" href={`/api/admin/orders/${order.id}/file?type=pdf`}>
               Translation version {order.documents[0].version}
             </a>
           </li>

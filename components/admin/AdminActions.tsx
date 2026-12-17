@@ -26,18 +26,18 @@ export function AdminActions({ id, print }: { id: string; print: boolean }) {
 
   return (
     <div className="mt-6 flex flex-wrap gap-2">
-      <button type="button" disabled={busy} className="rounded-md border border-line px-3 py-2 text-sm" onClick={() => void run("regenerate")}>
+      <button type="button" disabled={busy} className="btn btn--quiet" onClick={() => void run("regenerate")}>
         Regenerate file
       </button>
-      <button type="button" disabled={busy} className="rounded-md border border-line px-3 py-2 text-sm" onClick={() => void run("resend")}>
+      <button type="button" disabled={busy} className="btn btn--quiet" onClick={() => void run("resend")}>
         Resend email
       </button>
       {print ? (
-        <button type="button" disabled={busy} className="rounded-md border border-line px-3 py-2 text-sm" onClick={() => void run("ship")}>
+        <button type="button" disabled={busy} className="btn btn--quiet" onClick={() => void run("ship")}>
           Mark shipped
         </button>
       ) : null}
-      <button type="button" disabled={busy} className="rounded-md border border-red-300 px-3 py-2 text-sm" onClick={() => void run("refund")}>
+      <button type="button" disabled={busy} className="btn btn--danger" onClick={() => void run("refund")}>
         Refund
       </button>
       {message ? <p className="w-full text-sm">{message}</p> : null}
