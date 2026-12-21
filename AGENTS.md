@@ -6,6 +6,13 @@
 - Production build (also runs lint + `prisma generate`): `npm run build`
 - Do not run `npm run build` while the dev server is running; both write to `.next`.
 
+## "Host" (local payment demo)
+- When the user says "host", run `bash /c/Users/ADMEXO/Downloads/e2e-scratch/host.sh`, then open a browser preview of `http://localhost:3000/apply`.
+- The script starts the embedded test Postgres, `stripe listen` (test mode) and the dev server, skipping what is already running.
+- Test mode only: refuse to run if `STRIPE_SECRET_KEY` does not start with `sk_test_`. Never print keys.
+- Test cards: `4242 4242 4242 4242` pays, `4000 0000 0000 0002` declines, `4000 0025 0000 3155` asks for 3D Secure.
+- `.env.local`, `.data/` and the scratch folder are not committed.
+
 ## Design conventions
 - Shared styles live in `app/globals.css` under `@layer components`: `.shell` (page container), `.section`, `.card`,
   `.btn` (+ `.btn-lg`, `.btn-ink`, `.btn-line`, `.btn-light`, `.btn-ghost`), `.kicker`, `.display`, `.h1`, `.h2`, `.h3`,
