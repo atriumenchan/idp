@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LANGUAGES } from "@/lib/content";
 
 export default function TranslationCard() {
-  const [index, setIndex] = useState(1);
+  const [index, setIndex] = useState(0);
   const language = LANGUAGES[index];
   const rows: [string, string][] = [
     [language.name_, "Alex Sample"],
