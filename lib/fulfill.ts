@@ -47,6 +47,7 @@ export async function ensureDocument(orderId: string, force = false) {
     expiryDate: day(order.applicant.expiryDate),
     validityYears: order.validityYears,
     preparedOn: day(new Date()),
+    reference: order.id.slice(-8).toUpperCase(),
     portrait,
     portraitFormat: portraitKind,
   });

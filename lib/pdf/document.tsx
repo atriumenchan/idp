@@ -11,79 +11,63 @@ export type TranslationPdfData = {
   expiryDate: string;
   validityYears: number;
   preparedOn: string;
+  reference?: string;
   fonts: Set<string>;
   portrait?: Buffer;
   portraitFormat?: "jpg" | "png";
 };
 
 const A5 = { width: 419.53, height: 595.28 };
+const INK = "#0E1B2E";
+const NAVY = "#0A1220";
+const BRAND = "#4C57E8";
+const TINT = "#EEF0FF";
+const LINE = "#D5DEEA";
+const MUTE = "#5A6A80";
 
 const styles = StyleSheet.create({
-  page: {
-    width: A5.width,
-    height: A5.height,
-    backgroundColor: "#e4e4e1",
-    padding: 18,
-    color: "#1a1a1a",
-    fontSize: 9,
-  },
-  frame: {
-    flex: 1,
-    borderWidth: 1.2,
-    borderColor: "#2a2a2a",
-    padding: 12,
-  },
-  kicker: { fontSize: 8, letterSpacing: 1.2, marginBottom: 8 },
-  coverTitle: { fontSize: 22, marginTop: 28, marginBottom: 8 },
-  coverSub: { fontSize: 11, lineHeight: 1.4, maxWidth: 280 },
-  coverMeta: { marginTop: 28, fontSize: 10, lineHeight: 1.5 },
-  coverFoot: { marginTop: "auto", fontSize: 8, lineHeight: 1.4 },
-  head: {
-    borderBottomWidth: 1,
-    borderBottomColor: "#2a2a2a",
-    paddingBottom: 6,
-    marginBottom: 8,
-    fontSize: 8,
-    letterSpacing: 0.8,
-  },
+  page: { width: A5.width, height: A5.height, backgroundColor: "#ffffff", color: INK, fontSize: 9, paddingBottom: 34 },
+  band: { backgroundColor: NAVY, height: 44, paddingHorizontal: 24, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  bandName: { color: "#ffffff", fontSize: 8, letterSpacing: 1.6 },
+  bandRef: { color: "#aeb6ff", fontSize: 7, letterSpacing: 0.8 },
+  stripe: { backgroundColor: BRAND, height: 3 },
+  body: { flex: 1, paddingHorizontal: 24, paddingTop: 22 },
+  accent: { width: 34, height: 3, backgroundColor: BRAND, marginBottom: 12 },
+  coverTitle: { fontSize: 26, lineHeight: 1.15, marginBottom: 10 },
+  coverSub: { fontSize: 10.5, lineHeight: 1.5, color: MUTE, maxWidth: 300 },
+  summary: { marginTop: 26, borderWidth: 1, borderColor: LINE, borderRadius: 6 },
+  summaryRow: { flexDirection: "row", paddingVertical: 9, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: LINE },
+  summaryRowLast: { flexDirection: "row", paddingVertical: 9, paddingHorizontal: 12 },
+  summaryLabel: { width: 118, fontSize: 8, color: MUTE },
+  summaryValue: { flex: 1, fontSize: 10 },
+  notice: { marginTop: 18, backgroundColor: TINT, borderRadius: 6, padding: 12, fontSize: 8.5, lineHeight: 1.5 },
+  heading: { fontSize: 8, letterSpacing: 1.4, color: BRAND, marginBottom: 12 },
   identity: { flexDirection: "row" },
-  photo: {
-    width: 92,
-    height: 118,
-    borderWidth: 1,
-    borderColor: "#2a2a2a",
-    backgroundColor: "#f3f3f1",
-    marginRight: 10,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  photoImage: { width: 90, height: 116, objectFit: "cover" },
-  photoHint: { fontSize: 7, textAlign: "center", paddingHorizontal: 6 },
+  photo: { width: 96, height: 122, borderWidth: 1, borderColor: LINE, borderRadius: 4, backgroundColor: "#f6f7fb", marginRight: 14, alignItems: "center", justifyContent: "center" },
+  photoImage: { width: 94, height: 120, objectFit: "cover", borderRadius: 3 },
+  photoHint: { fontSize: 7, textAlign: "center", paddingHorizontal: 6, color: MUTE },
   fields: { flex: 1 },
-  field: { borderBottomWidth: 0.6, borderBottomColor: "#8a8a86", paddingBottom: 3, marginBottom: 4 },
-  fieldLabel: { fontSize: 6.5, color: "#3f3f3c", marginBottom: 1 },
-  fieldValue: { fontSize: 11 },
-  classBox: {
-    marginTop: 8,
-    borderWidth: 1,
-    borderColor: "#2a2a2a",
-    padding: 6,
-  },
-  foot: { marginTop: 8, fontSize: 7, lineHeight: 1.35 },
-  langPageTitle: { fontSize: 12, marginBottom: 6 },
-  langNote: { fontSize: 8, marginBottom: 8, lineHeight: 1.35 },
+  field: { borderBottomWidth: 0.8, borderBottomColor: LINE, paddingBottom: 4, marginBottom: 6 },
+  fieldLabel: { fontSize: 6.5, color: MUTE, marginBottom: 2 },
+  fieldValue: { fontSize: 11.5 },
+  classBox: { marginTop: 10, backgroundColor: TINT, borderLeftWidth: 3, borderLeftColor: BRAND, borderRadius: 3, padding: 8 },
+  foot: { marginTop: 12, fontSize: 7.5, lineHeight: 1.45, color: MUTE },
+  langTitle: { fontSize: 15, marginBottom: 6 },
+  langNote: { fontSize: 8.5, lineHeight: 1.45, color: MUTE, marginBottom: 14 },
+  row: { flexDirection: "row", paddingVertical: 7, paddingHorizontal: 8, borderBottomWidth: 0.8, borderBottomColor: LINE },
+  rowShade: { backgroundColor: "#f7f8fc" },
+  rowLabel: { width: 122, fontSize: 8, color: MUTE },
+  rowValue: { flex: 1, fontSize: 10.5 },
   cardOuter: { flex: 1, alignItems: "center", justifyContent: "center" },
-  card: {
-    width: 243,
-    height: 153,
-    backgroundColor: "#f7f6f2",
-    borderWidth: 1,
-    borderColor: "#2a2a2a",
-    padding: 10,
-  },
-  cardKicker: { fontSize: 7, letterSpacing: 0.8 },
-  cardName: { fontSize: 13, marginTop: 8, marginBottom: 6 },
-  cardLine: { fontSize: 8, marginTop: 2 },
+  card: { width: 243, height: 153, backgroundColor: "#ffffff", borderWidth: 1, borderColor: LINE, borderRadius: 8, overflow: "hidden" },
+  cardBand: { backgroundColor: NAVY, paddingVertical: 6, paddingHorizontal: 10 },
+  cardBandText: { color: "#ffffff", fontSize: 6.5, letterSpacing: 1 },
+  cardStripe: { backgroundColor: BRAND, height: 2 },
+  cardBody: { padding: 10 },
+  cardName: { fontSize: 13, marginBottom: 6 },
+  cardLine: { fontSize: 8, marginTop: 2, color: MUTE },
+  footer: { position: "absolute", left: 24, right: 24, bottom: 14, flexDirection: "row", justifyContent: "space-between", borderTopWidth: 0.8, borderTopColor: LINE, paddingTop: 6 },
+  footerText: { fontSize: 6.5, color: MUTE },
 });
 
 function fontFor(preferred: string, fonts: Set<string>) {
@@ -93,6 +77,32 @@ function fontFor(preferred: string, fonts: Set<string>) {
 }
 
 const beside = PDF_LANGUAGES.filter((language) => ["en", "fr", "es"].includes(language.code));
+
+function Chrome({ font, reference }: { font: string; reference?: string }) {
+  return (
+    <View>
+      <View style={styles.band}>
+        <Text style={[styles.bandName, { fontFamily: font }]}>{PDF_PRODUCT.toUpperCase()}</Text>
+        {reference ? <Text style={[styles.bandRef, { fontFamily: font }]}>REF {reference}</Text> : null}
+      </View>
+      <View style={styles.stripe} />
+    </View>
+  );
+}
+
+function Footer({ font }: { font: string }) {
+  return (
+    <View style={styles.footer} fixed>
+      <Text style={[styles.footerText, { fontFamily: font }]}>
+        {PDF_PRODUCT} · Translation of an existing licence. Not a government document.
+      </Text>
+      <Text
+        style={[styles.footerText, { fontFamily: font }]}
+        render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+      />
+    </View>
+  );
+}
 
 export function TranslationDocument({ data }: { data: TranslationPdfData }) {
   const bodyFont = fontFor("NotoSans", data.fonts);
@@ -104,34 +114,43 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
     { key: "issueDate" as const, value: data.issueDate },
     { key: "expiryDate" as const, value: data.expiryDate },
   ];
+  const summary: [string, string][] = [
+    ["Licence holder", data.fullName],
+    ["Prepared on", data.preparedOn],
+    ["Digital file available for", `${data.validityYears} ${data.validityYears === 1 ? "year" : "years"} from that date`],
+    ["Expiry on the original licence", data.expiryDate],
+  ];
+  if (data.reference) summary.splice(1, 0, ["Reference", data.reference]);
 
   return (
     <Document title={`${PDF_PRODUCT} driving licence translation`} author={PDF_PRODUCT}>
       <Page size={A5} style={[styles.page, { fontFamily: bodyFont }]}>
-        <View style={styles.frame}>
-          <Text style={styles.kicker}>{PDF_PRODUCT.toUpperCase()}</Text>
+        <Chrome font={bodyFont} reference={data.reference} />
+        <View style={styles.body}>
+          <View style={styles.accent} />
           <Text style={styles.coverTitle}>Driving licence translation</Text>
           <Text style={styles.coverSub}>
-            The details below are a translation of a licence the holder already has. This file is not a government document.
+            The details in this file are a translation of a licence the holder already has. This file is not a government document.
           </Text>
-          <Text style={styles.coverMeta}>
-            {data.fullName}
-            {"\n"}
-            Prepared {data.preparedOn}
-            {"\n"}
-            Digital file available for {data.validityYears} {data.validityYears === 1 ? "year" : "years"} from that date.
-            {"\n"}
-            Licence expiry on the original: {data.expiryDate}
-          </Text>
-          <Text style={styles.coverFoot}>
-            Carry the original valid licence with this translation. The dates above do not replace the expiry printed on that licence.
+          <View style={styles.summary}>
+            {summary.map(([label, value], index) => (
+              <View key={label} style={index === summary.length - 1 ? styles.summaryRowLast : styles.summaryRow}>
+                <Text style={styles.summaryLabel}>{label}</Text>
+                <Text style={styles.summaryValue}>{value}</Text>
+              </View>
+            ))}
+          </View>
+          <Text style={styles.notice}>
+            Carry the original valid licence with this translation. The dates in this file do not replace the expiry printed on that licence.
           </Text>
         </View>
+        <Footer font={bodyFont} />
       </Page>
 
       <Page size={A5} style={[styles.page, { fontFamily: bodyFont }]}>
-        <View style={styles.frame}>
-          <Text style={styles.head}>PARTICULARS OF THE LICENCE HOLDER</Text>
+        <Chrome font={bodyFont} reference={data.reference} />
+        <View style={styles.body}>
+          <Text style={styles.heading}>PARTICULARS OF THE LICENCE HOLDER</Text>
           <View style={styles.identity}>
             <View style={styles.photo}>
               {data.portrait && data.portraitFormat ? (
@@ -143,63 +162,68 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
             <View style={styles.fields}>
               {rows.map((row) => (
                 <View key={row.key} style={styles.field}>
-                  <Text style={styles.fieldLabel}>
-                    {beside.map((language) => language[row.key]).join("  ·  ")}
-                  </Text>
+                  <Text style={styles.fieldLabel}>{beside.map((language) => language[row.key]).join("  ·  ")}</Text>
                   <Text style={styles.fieldValue}>{row.value}</Text>
                 </View>
               ))}
             </View>
           </View>
           <View style={styles.classBox}>
-            <Text style={styles.fieldLabel}>
-              {beside.map((language) => language.licenceClass).join("  ·  ")}
-            </Text>
+            <Text style={styles.fieldLabel}>{beside.map((language) => language.licenceClass).join("  ·  ")}</Text>
             <Text style={styles.fieldValue}>{data.licenceClass}</Text>
           </View>
           <Text style={styles.foot}>
             Class is copied from the original licence. This translation does not add or confirm any category.
           </Text>
         </View>
+        <Footer font={bodyFont} />
       </Page>
 
-      {PDF_LANGUAGES.filter((language) => !["en"].includes(language.code)).map((language) => (
-        <Page key={language.code} size={A5} style={[styles.page, { fontFamily: fontFor(language.font, data.fonts) }]}>
-          <View style={styles.frame}>
-            <Text style={styles.head}>{language.name.toUpperCase()}</Text>
-            <Text style={styles.langPageTitle}>{language.title}</Text>
-            <Text style={styles.langNote}>{language.note}</Text>
-            {rows.map((row) => (
-              <View key={row.key} style={styles.field}>
-                <Text style={styles.fieldLabel}>{language[row.key]}</Text>
-                <Text style={styles.fieldValue}>{row.value}</Text>
-              </View>
-            ))}
-            <View style={styles.classBox}>
-              <Text style={styles.fieldLabel}>{language.licenceClass}</Text>
-              <Text style={styles.fieldValue}>{data.licenceClass}</Text>
+      {PDF_LANGUAGES.filter((language) => !["en"].includes(language.code)).map((language) => {
+        const langFont = fontFor(language.font, data.fonts);
+        return (
+          <Page key={language.code} size={A5} style={[styles.page, { fontFamily: langFont }]}>
+            <Chrome font={bodyFont} reference={data.reference} />
+            <View style={styles.body}>
+              <Text style={[styles.heading, { fontFamily: bodyFont }]}>{language.name.toUpperCase()}</Text>
+              <Text style={styles.langTitle}>{language.title}</Text>
+              <Text style={styles.langNote}>{language.note}</Text>
+              {[...rows, { key: "licenceClass" as const, value: data.licenceClass }].map((row, index) => (
+                <View key={row.key} style={index % 2 === 0 ? [styles.row, styles.rowShade] : styles.row}>
+                  <Text style={styles.rowLabel}>{language[row.key]}</Text>
+                  <Text style={styles.rowValue}>{row.value}</Text>
+                </View>
+              ))}
             </View>
-          </View>
-        </Page>
-      ))}
+            <Footer font={bodyFont} />
+          </Page>
+        );
+      })}
 
       <Page size={A5} style={[styles.page, { fontFamily: bodyFont }]}>
-        <View style={styles.frame}>
-          <Text style={styles.head}>PRINTED CARD</Text>
+        <Chrome font={bodyFont} reference={data.reference} />
+        <View style={styles.body}>
+          <Text style={styles.heading}>PRINTED CARD</Text>
           <View style={styles.cardOuter}>
             <View style={styles.card}>
-              <Text style={styles.cardKicker}>{PDF_PRODUCT} · LICENCE TRANSLATION</Text>
-              <Text style={styles.cardName}>{data.fullName}</Text>
-              <Text style={styles.cardLine}>{data.licenceCountry}</Text>
-              <Text style={styles.cardLine}>{data.licenceNumber}</Text>
-              <Text style={styles.cardLine}>Class {data.licenceClass}</Text>
-              <Text style={styles.cardLine}>Original expiry {data.expiryDate}</Text>
+              <View style={styles.cardBand}>
+                <Text style={styles.cardBandText}>{PDF_PRODUCT.toUpperCase()}</Text>
+              </View>
+              <View style={styles.cardStripe} />
+              <View style={styles.cardBody}>
+                <Text style={styles.cardName}>{data.fullName}</Text>
+                <Text style={styles.cardLine}>{data.licenceCountry}</Text>
+                <Text style={styles.cardLine}>{data.licenceNumber}</Text>
+                <Text style={styles.cardLine}>Class {data.licenceClass}</Text>
+                <Text style={styles.cardLine}>Original expiry {data.expiryDate}</Text>
+              </View>
             </View>
           </View>
           <Text style={styles.foot}>
             Card size is about 86 × 54 mm. It repeats the translation. It is not a substitute for the original licence.
           </Text>
         </View>
+        <Footer font={bodyFont} />
       </Page>
     </Document>
   );
