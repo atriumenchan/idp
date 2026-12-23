@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "FAQ" };
 export default function Page() {
   return (
     <>
-      <PageHead title="Questions" lead="What the translation is, what it is not, and how an order moves from the form to the file." />
+      <PageHead title="Questions" lead="International Driving Permit FAQs — validity, countries, motorcycles, refunds, and delivery." />
       <section className="section">
         <div className="wrap narrow">
           <Faq />

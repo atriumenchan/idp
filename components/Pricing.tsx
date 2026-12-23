@@ -11,14 +11,14 @@ export default function Pricing() {
   const currency = useCurrency();
   return (
     <>
-      <div className="terms" role="group" aria-label="How long the digital file stays available">
+      <div className="terms" role="group" aria-label="IDP access period">
         {([1, 2, 3] as const).map((option) => (
           <button key={option} type="button" aria-pressed={years === option} onClick={() => setYears(option)}>
             {option} {option === 1 ? "year" : "years"}
           </button>
         ))}
       </div>
-      <p className="note">The year you pick is how long the digital file stays available. It does not change the expiry on your licence. Amounts other than USD use the fixed rate table on this site.</p>
+      <p className="note">12 month IDP validity. Choose how long your digital IDP stays on file. Amounts other than USD use the fixed rate table on this site.</p>
       <div className="plans">
         {PLANS.map((plan, index) => (
           <article key={plan.id} className={`plan${index === 0 ? " plan--main" : ""}`}>
@@ -31,7 +31,7 @@ export default function Pricing() {
               ))}
             </ul>
             <Link href={`/apply?delivery=${plan.delivery}&years=${years}`} className={`btn ${index === 0 ? "btn--primary" : "btn--quiet"}`}>
-              Continue with this package
+              Start my application
             </Link>
           </article>
         ))}

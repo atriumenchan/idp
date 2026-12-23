@@ -77,7 +77,7 @@ export default async function OrderPage({ params, searchParams }: Params) {
   const waiting = query.paid === "1" && !ready && order.status !== "failed" && order.status !== "refunded";
   const print = order.deliveryType === "print_digital";
   const years = `${order.validityYears} ${order.validityYears === 1 ? "year" : "years"}`;
-  const title = ready ? "Your translation is ready" : paid || waiting ? "Order confirmed" : order.status === "refunded" ? "Order refunded" : order.status === "failed" ? "We could not prepare the file" : "Waiting for payment";
+  const title = ready ? "Your International Driving Permit is ready" : paid || waiting ? "Order confirmed" : order.status === "refunded" ? "Order refunded" : order.status === "failed" ? "We could not prepare your IDP" : "Waiting for payment";
   const lead = ready
     ? "Payment is confirmed and your file is ready to download."
     : paid || waiting
@@ -163,7 +163,7 @@ export default async function OrderPage({ params, searchParams }: Params) {
           <aside className="oc__next">
             <h2>What happens next</h2>
             <ol>
-              <li>We prepare the translation after payment is confirmed.</li>
+              <li>We prepare your International Driving Permit after payment is confirmed.</li>
               <li>You download the PDF from this page{order.emailedAt ? " or from the email we sent" : ""}.</li>
               <li>You can check this order any time with your order number and email on the <Link href="/order/lookup">Check an order</Link> page.</li>
               <li>
@@ -175,7 +175,7 @@ export default async function OrderPage({ params, searchParams }: Params) {
           <div className="oc__actions noprint">
             {ready && (
               <a className="btn btn--primary" href={`/api/orders/${order.id}/download?token=${encodeURIComponent(token)}`}>
-                Download translation
+                Download IDP
               </a>
             )}
             <Link className="btn btn--quiet" href="/">

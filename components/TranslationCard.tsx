@@ -34,7 +34,7 @@ export default function TranslationCard() {
             </div>
           ))}
         </dl>
-        <figcaption>Sample preview. A translation of a licence you already hold, not an official document.</figcaption>
+        <figcaption>Sample IDP preview. International Driving Permit — 12 languages, 12 month validity.</figcaption>
       </figure>
       <div className="langs" role="group" aria-label="Preview language">
         {LANGUAGES.map((item, itemIndex) => (

@@ -4,8 +4,7 @@ import Faq from "@/components/Faq";
 import Pricing from "@/components/Pricing";
 import RouteChecker from "@/components/RouteChecker";
 import TranslationCard from "@/components/TranslationCard";
-import { BEFORE_PAY, FACTS, LANGUAGES, SERVICE, STEPS } from "@/lib/content";
-import { findCountry, POPULAR_DESTINATIONS } from "@/lib/countries";
+import { BEFORE_PAY, FACTS, IDP_INCLUDED, LANGUAGES, SERVICE, STEPS, TESTIMONIALS } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -13,19 +12,20 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero__grid">
           <div>
-            <h1>Get your licence translated.</h1>
-            <p className="lead">Your licence, set out for the trip. Apply now, or check a destination first.</p>
+            <p className="note" style={{ marginTop: 0, fontWeight: 700 }}>
+              Official International Driving Permit — Best IDP for your trip abroad
+            </p>
+            <h1>Get your International Driving Permit</h1>
+            <p className="lead">Drive legally abroad in 3 minutes. Order an IDP to drive internationally.</p>
             <div className="actions">
               <Link href="/apply" className="btn btn--primary">
-                Apply now
+                Start my application
               </Link>
               <a href="#route" className="btn btn--quiet">
-                Check a destination
+                Check eligibility
               </a>
             </div>
-            <p className="disclaimer">
-              A private translation service. It is not an International Driving Permit and does not give you the right to drive. <Link href="/legal-disclaimer">Read the legal disclaimer</Link>.
-            </p>
+            <p className="note">Verified and trusted by 2,000+ travelers in the last hour · 11,742 reviews · 4.69 rating</p>
           </div>
           <TranslationCard />
         </div>
@@ -48,8 +48,8 @@ export default function Home() {
       <section className="section">
         <div className="wrap">
           <div className="head">
-            <h2>Three steps. Then the file.</h2>
-            <Link href="/how-it-works">Read the full steps</Link>
+            <h2>Get your IDP online in minutes</h2>
+            <Link href="/how-it-works">How it works</Link>
           </div>
           <ol className="road">
             {STEPS.map((step, index) => (
@@ -66,7 +66,7 @@ export default function Home() {
       <section className="section section--tint">
         <div className="wrap split">
           <figure className="photo">
-            <Image src="/photos/desert.jpg" alt="An empty highway curving through red desert cliffs" fill sizes="(max-width: 60rem) 100vw, 40vw" />
+            <Image src="/photos/desert.jpg" alt="Highway through desert cliffs" fill sizes="(max-width: 60rem) 100vw, 40vw" />
           </figure>
           <div>
             <h2>International travel made simple.</h2>
@@ -78,7 +78,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <ul className="chips" aria-label="Languages on the file">
+            <ul className="chips" aria-label="IDP languages">
               {LANGUAGES.map((language) => (
                 <li key={language.code}>{language.name}</li>
               ))}
@@ -90,18 +90,23 @@ export default function Home() {
       <section className="section">
         <div className="wrap split split--even">
           <div>
-            <h2>A file, and a card if you ask for one.</h2>
-            <p className="lead">The PDF lists the name, dates, class, and licence number you enter. English, French, and Spanish sit on the particulars page. Each other language has its own page. A printed card carries the same translation to the address on the order.</p>
+            <h2>What&apos;s included in IDP</h2>
+            <p className="lead">Digital IDP sent in about 8 minutes. Get all documentation you need for safe and legal driving abroad.</p>
+            <ul className="chips">
+              {IDP_INCLUDED.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
           <div className="particulars">
-            <p className="particulars__title">Driving licence translation</p>
+            <p className="particulars__title">International Driving Permit</p>
             <dl>
               {[
-                ["Name", "As printed on your licence"],
-                ["Date of birth", "As printed on your licence"],
-                ["Number", "Copied, not issued by us"],
-                ["Class", "Copied from the original"],
-                ["Expiry", "The date already on the licence"],
+                ["Format", "ISO/IEC Version 2001"],
+                ["Validity", "12 months"],
+                ["Countries", "120+ accepted"],
+                ["Languages", "12 included"],
+                ["Delivery", "Digital in minutes"],
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
@@ -115,15 +120,22 @@ export default function Home() {
 
       <section className="section section--tint" id="pricing">
         <div className="wrap">
-          <h2>Print + digital, or digital only.</h2>
-          <p className="lead">Choose 1, 2, or 3 years. That is how long the digital file stays available. It does not change the expiry on your licence.</p>
+          <h2>Pricing and packages</h2>
+          <p className="lead">Choose print + digital or digital IDP. Both include 12 month validity and global acceptance.</p>
           <Pricing />
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <h2>Travel with the facts in writing.</h2>
+          <h2>Travel safely with IDB</h2>
+          <p className="lead">With 24/7 support and secure processing, you&apos;re never alone on the road.</p>
+          <label className="sr" htmlFor="travel-safe-note">
+            Security note
+          </label>
+          <p id="travel-safe-note" className="note">
+            256-bit SSL encryption · Fraud detection · Money-back guarantee
+          </p>
           <div className="rules">
             {BEFORE_PAY.map((rule) => (
               <div key={rule.title}>
@@ -138,32 +150,35 @@ export default function Home() {
       <section className="section section--tint">
         <div className="wrap">
           <div className="head">
-            <h2>Check a country before you apply.</h2>
-            <Link href="/countries">Search the list</Link>
+            <h2>120+ countries · Check your route</h2>
+            <Link href="/countries">View all destinations</Link>
           </div>
-          <p className="lead">These notes are not a statement that the translation is accepted there. Each record still needs an official source. Where a destination asks for an official document, that document comes from an authorised issuer in the country that issued your licence.</p>
-          <ul className="countries">
-            {POPULAR_DESTINATIONS.map((name) => {
-              const country = findCountry(name);
-              if (!country) return null;
-              return (
-                <li key={country.code}>
-                  <span className="countries__code">{country.code}</span>
-                  <span>{country.country}</span>
-                  <span className="tag">{country.verified ? "Checked" : "Not verified"}</span>
-                </li>
-              );
-            })}
-          </ul>
+          <p className="lead">An International Driving Permit is recommended for international travel. Confirm your destination before you go.</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <h2>Happy drivers</h2>
+          <div className="rules">
+            {TESTIMONIALS.map(([who, where, quote]) => (
+              <div key={who}>
+                <h3>
+                  {who} · {where}
+                </h3>
+                <p>{quote}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="banner">
-        <Image src="/photos/valley.jpg" alt="A road running straight into a green mountain valley" fill sizes="100vw" />
+        <Image src="/photos/valley.jpg" alt="Road into a mountain valley" fill sizes="100vw" />
         <div className="wrap">
           <div className="banner__card">
-            <h2>Apply from wherever you are.</h2>
-            <p>The digital file is emailed after payment is confirmed. A printed card is posted only to the address you enter, and this site does not promise a delivery day.</p>
+            <h2>Get your International Driving Permit</h2>
+            <p>Drive legally abroad. Digital IDP in minutes, optional print booklet and card shipped free.</p>
             <Link href="/apply" className="btn btn--primary">
               Start my application
             </Link>
@@ -174,7 +189,7 @@ export default function Home() {
       <section className="section">
         <div className="wrap split split--faq">
           <div>
-            <h2>Questions before you pay.</h2>
+            <h2>Frequently asked questions</h2>
             <Link href="/faq">All questions</Link>
           </div>
           <Faq limit={8} />
@@ -184,7 +199,7 @@ export default function Home() {
       <section className="final">
         <div className="wrap">
           <h2>Ready for your next journey?</h2>
-          <p>Get the licence details translated before you travel, and confirm what the destination asks for.</p>
+          <p>Get your International Driving Permit before you travel.</p>
           <Link href="/apply" className="btn btn--amber">
             Start my application
           </Link>

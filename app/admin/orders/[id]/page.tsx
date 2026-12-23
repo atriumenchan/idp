@@ -64,7 +64,7 @@ export default async function AdminOrderPage({ params }: Params) {
         {order.documents[0] ? (
           <li>
             <a className="link" href={`/api/admin/orders/${order.id}/file?type=pdf`}>
-              Translation version {order.documents[0].version}
+              IDP version {order.documents[0].version}
             </a>
           </li>
         ) : null}

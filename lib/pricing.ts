@@ -26,5 +26,5 @@ export function planId(delivery: DeliveryType, years: ValidityYears) {
 }
 
 export function deliveryLabel(delivery: DeliveryType) {
-  return delivery === "digital" ? "Digital copy" : "Print + digital";
+  return delivery === "digital" ? "Digital IDP" : "Print + Digital IDP";
 }

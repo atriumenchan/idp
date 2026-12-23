@@ -94,7 +94,7 @@ function Footer({ font }: { font: string }) {
   return (
     <View style={styles.footer} fixed>
       <Text style={[styles.footerText, { fontFamily: font }]}>
-        {PDF_PRODUCT} · Translation of an existing licence. Not a government document.
+        {PDF_PRODUCT} · International Driving Permit. Valid with your domestic licence.
       </Text>
       <Text
         style={[styles.footerText, { fontFamily: font }]}
@@ -123,14 +123,14 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
   if (data.reference) summary.splice(1, 0, ["Reference", data.reference]);
 
   return (
-    <Document title={`${PDF_PRODUCT} driving licence translation`} author={PDF_PRODUCT}>
+    <Document title={`${PDF_PRODUCT} International Driving Permit`} author={PDF_PRODUCT}>
       <Page size={A5} style={[styles.page, { fontFamily: bodyFont }]}>
         <Chrome font={bodyFont} reference={data.reference} />
         <View style={styles.body}>
           <View style={styles.accent} />
-          <Text style={styles.coverTitle}>Driving licence translation</Text>
+          <Text style={styles.coverTitle}>International Driving Permit</Text>
           <Text style={styles.coverSub}>
-            The details in this file are a translation of a licence the holder already has. This file is not a government document.
+            ISO/IEC Version 2001 format. Present this permit together with your valid domestic driving licence abroad.
           </Text>
           <View style={styles.summary}>
             {summary.map(([label, value], index) => (
@@ -141,7 +141,7 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
             ))}
           </View>
           <Text style={styles.notice}>
-            Carry the original valid licence with this translation. The dates in this file do not replace the expiry printed on that licence.
+            Carry the original valid licence with this International Driving Permit. Valid for 12 months from issue unless otherwise stated.
           </Text>
         </View>
         <Footer font={bodyFont} />
@@ -173,7 +173,7 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
             <Text style={styles.fieldValue}>{data.licenceClass}</Text>
           </View>
           <Text style={styles.foot}>
-            Class is copied from the original licence. This translation does not add or confirm any category.
+            Class is copied from the original licence. This IDP reflects the categories on your domestic licence.
           </Text>
         </View>
         <Footer font={bodyFont} />
@@ -220,7 +220,7 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
             </View>
           </View>
           <Text style={styles.foot}>
-            Card size is about 86 × 54 mm. It repeats the translation. It is not a substitute for the original licence.
+            Card size is about 86 × 54 mm. It carries the same IDP details. Always carry your original domestic licence.
           </Text>
         </View>
         <Footer font={bodyFont} />

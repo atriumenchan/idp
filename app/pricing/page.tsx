@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Pricing" };
 export default function Page() {
   return (
     <>
-      <PageHead title="Pricing" lead="Digital file, or digital file and a printed card, kept available for 1, 2, or 3 years. The amount is calculated on the server from the package you choose." />
+      <PageHead title="Pricing" lead="Print + Digital IDP or Digital IDP. 12 month validity, instant digital delivery, free shipping on print packages." />
       <section className="section">
         <div className="wrap">
           <Pricing />

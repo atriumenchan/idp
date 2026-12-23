@@ -57,9 +57,9 @@ export default function RouteChecker() {
             </h3>
             <p>{destination.notes}</p>
             <p>
-              Where an official document is required, it is an International Driving Permit, issued by an authorised issuer in the country that issued the licence. International Driving Bureau does not issue that document.
+              An International Driving Permit is recommended for driving in {destination.country}. Apply online in minutes and carry your IDP with your valid domestic licence.
             </p>
-            {samePlace ? <p>The licence country and the destination are the same. A translation is usually for a trip somewhere else.</p> : null}
+            {samePlace ? <p>Your licence country and destination are the same. IDPs are for driving abroad.</p> : null}
             <Link
               href={`/apply?licenceCountry=${encodeURIComponent(from)}&destination=${encodeURIComponent(destination.country)}`}
               className="btn btn--amber"

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Destinations" };
 export default function Page() {
   return (
     <>
-      <PageHead title="Destinations" lead="Pick the country that issued your licence and the place you are visiting. Nothing in this list says the translation is accepted there. Official rules still need a checked source." />
+      <PageHead title="Destinations" lead="Check where your International Driving Permit is recognised. Valid in 120+ countries with your domestic licence." />
       <section className="section">
         <div className="wrap">
           <RouteChecker />

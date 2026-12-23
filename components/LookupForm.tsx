@@ -48,7 +48,7 @@ export default function LookupForm() {
       {status ? <p className="note">Status: {status}</p> : null}
       {downloadUrl ? (
         <a className="btn btn--primary" href={downloadUrl}>
-          Download translation
+          Download IDP
         </a>
       ) : null}
       <button type="submit" className="btn btn--primary" disabled={busy}>

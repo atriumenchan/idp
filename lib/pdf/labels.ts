@@ -5,7 +5,7 @@ export const PDF_LANGUAGES = [
     code: "en",
     name: "English",
     font: "NotoSans",
-    title: "Driving licence translation",
+    title: "International Driving Permit",
     fullName: "Full name",
     dob: "Date of birth",
     licenceCountry: "Licence country",
@@ -13,7 +13,7 @@ export const PDF_LANGUAGES = [
     licenceClass: "Licence class",
     issueDate: "Issue date",
     expiryDate: "Expiry date",
-    note: "Translation of the details supplied from an existing driving licence.",
+    note: "International Driving Permit issued from a valid domestic driving licence.",
   },
   {
     code: "es",

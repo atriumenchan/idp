@@ -23,11 +23,11 @@ export function orderReadyEmail(input: OrderEmailInput) {
   const subject = `${input.productName}: your file is ready (${input.orderNumber})`;
   const text = [
     `Dear ${input.name},`,
-    `Thank you for your order. Payment is confirmed and your translation file is ready.`,
+    `Thank you for your order. Payment is confirmed and your International Driving Permit is ready.`,
     `Order number: ${input.orderNumber}\nPackage: ${input.packageLabel}\nAccess period: ${yearsLabel}\nAmount paid: ${input.amount}`,
     `Download your file (this link expires in one hour):\n${input.fileUrl}`,
     `Your order page, where you can download the file again: ${input.pageUrl}`,
-    `What happens next:\n1. Download the PDF and keep a copy.\n2. Carry the original valid licence with the translation.\n3. Keep this email. Your order number is ${input.orderNumber}.`,
+    `What happens next:\n1. Download your IDP and keep a copy.\n2. Carry the original valid licence with your International Driving Permit.\n3. Keep this email. Your order number is ${input.orderNumber}.`,
     `${input.description}`,
     `Questions? ${input.contactUrl}`,
     `${input.productName}`,
@@ -41,12 +41,12 @@ export function orderReadyEmail(input: OrderEmailInput) {
 <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden">
   <div style="background:${ROAD};padding:32px 28px;text-align:center">
     <div style="color:#ffffff;font-size:24px;font-weight:700">${esc(input.productName)}</div>
-    <div style="color:#cfe6e0;font-size:14px;margin-top:8px">Your translation file is ready</div>
+    <div style="color:#cfe6e0;font-size:14px;margin-top:8px">Your International Driving Permit is ready</div>
   </div>
   <div style="height:4px;background:${AMBER}"></div>
   <div style="padding:28px">
     <p style="margin:0 0 14px;font-size:16px">Dear ${esc(input.name)},</p>
-    <p style="margin:0 0 22px;font-size:16px;line-height:1.55">Thank you for your order. Payment is confirmed and your translation file is ready to download.</p>
+    <p style="margin:0 0 22px;font-size:16px;line-height:1.55">Thank you for your order. Payment is confirmed and your International Driving Permit is ready to download.</p>
     <div style="background:#f3f5f4;border-left:4px solid ${ROAD};border-radius:6px;padding:18px 20px;margin-bottom:22px">
       <div style="font-size:18px;font-weight:700;color:${ROAD};margin-bottom:8px">Order ${esc(input.orderNumber)}</div>
       <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%">
@@ -60,7 +60,7 @@ export function orderReadyEmail(input: OrderEmailInput) {
     </div>
     <div style="background:#f3f5f4;border-radius:6px;padding:16px 20px;margin-bottom:16px;font-size:14px;line-height:1.6;color:#33414d">
       <div style="font-weight:700;color:#14202b;margin-bottom:6px">What happens next</div>
-      1. Download the PDF and keep a copy.<br>2. Carry the original valid licence with the translation.<br>3. Keep this email. Your order number is ${esc(input.orderNumber)}.
+      1. Download your IDP and keep a copy.<br>2. Carry the original valid licence with your International Driving Permit.<br>3. Keep this email. Your order number is ${esc(input.orderNumber)}.
     </div>
     <div style="background:#f3f5f4;border-radius:6px;padding:16px 20px;font-size:14px;line-height:1.6;color:#33414d">
       <div style="font-weight:700;color:#14202b;margin-bottom:6px">Need help?</div>

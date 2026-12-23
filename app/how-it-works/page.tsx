@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "How it works" };
 export default function Page() {
   return (
     <>
-      <PageHead title="How it works" lead="You already hold a valid driving licence. International Driving Bureau translates the details you provide into a private digital file, with an optional printed card." />
+      <PageHead title="How it works" lead="Request your International Driving Permit in minutes. Digital IDP by email, with optional print booklet and card." />
       <section className="section">
         <div className="wrap">
           <ol className="road">
@@ -21,7 +21,7 @@ export default function Page() {
             ))}
           </ol>
           <p className="disclaimer">
-            Driving rules are set by the place you visit. This translation does not decide them. If a destination asks for the official document, use the <Link href="/countries">country checker</Link> and confirm the issuer yourself.
+            Always carry your valid domestic licence with your IDP. Use the <Link href="/countries">country checker</Link> before you travel.
           </p>
           <Link href="/apply" className="btn btn--primary">
             Begin application

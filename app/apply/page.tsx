@@ -9,8 +9,8 @@ export default function Page() {
     <section className="section">
       <div className="wrap">
         <header className="co__head">
-          <h1>Your licence translation</h1>
-          <p className="lead">Details, documents and payment on one page.</p>
+          <h1>Get your International Driving Permit</h1>
+          <p className="lead">Drive legally abroad in 3 minutes. Details, documents, and payment on one page.</p>
         </header>
         <Suspense fallback={<p className="note">Loading the form…</p>}>
           <CheckoutForm />

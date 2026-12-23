@@ -40,7 +40,7 @@ export default function Footer() {
       <div className="wrap footer__grid">
         <div className="footer__about">
           <Logo />
-          <p>A private translation service. Not a government office or automobile club, and it does not issue International Driving Permits.</p>
+          <p>Get your International Driving Permit online. Drive legally in 120+ countries with digital and print IDP options.</p>
         </div>
         <Col title="Service" links={SERVICE} />
         <Col title="Company" links={COMPANY} />

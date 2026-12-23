@@ -461,8 +461,8 @@ export default function CheckoutForm() {
           {busy ? "Opening secure payment…" : `Proceed to secure checkout · ${total}`}
         </button>
         <p className="note co__fine">
-          Payment is taken by Stripe, and the amount is calculated again on the server. See the <Link href="/refund">refund rule</Link>. This is a translation of your existing
-          licence. It is not an International Driving Permit.
+          Payment is taken by Stripe, and the amount is calculated again on the server. See the <Link href="/refund">refund rule</Link>. You will receive an International Driving Permit
+          valid for 12 months when issued with your valid domestic licence.
         </p>
       </div>
 
@@ -470,7 +470,7 @@ export default function CheckoutForm() {
         <h2>Order summary</h2>
         <dl>
           <div>
-            <dt>Driving licence translation</dt>
+            <dt>International Driving Permit</dt>
             <dd>{total}</dd>
           </div>
           <div>
