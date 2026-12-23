@@ -19,6 +19,15 @@ const FILES = [
 ] as const;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
+const CLASSES = [
+  ["A", "Motorcycle", "M5 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm14 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 17l4-6h6l4 6M9 11 7 8H5m10 3-2-4h3"],
+  ["B", "Passenger car", "M3 17v-5l2-5h11l3 5 2 1v4h-2m-4 0H9m-4 0H3m4 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM3 12h16"],
+  ["C", "Vehicle over 7,700 pounds (3,500 kg)", "M2 6h12v11H9m-4 0H2V6m12 4h4l3 4v3h-2M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"],
+  ["D", "Vehicle over 8 seats", "M4 17V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11H4Zm0-6h16M9 4v7m6-7v7M7 17v3m10-3v3"],
+  ["E", "B, C, or D class vehicle with a non-light trailer", "M2 16V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8h6M2 16h4m4 0h6M6 9h5v3H6V9Zm2 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"],
+] as const;
+const CODES: string[] = CLASSES.map(([code]) => code);
+
 type UploadType = (typeof FILES)[number][0];
 
 type OrderView = {
@@ -58,7 +67,8 @@ type Details = {
   licenceCountry: string;
   destinationCountry: string;
   licenceNumber: string;
-  licenceClass: string;
+  classes: string[];
+  classOther: string;
   issueDate: string;
   expiryDate: string;
 };
@@ -83,7 +93,8 @@ const emptyDetails = (): Details => ({
   licenceCountry: findCountry("United States")?.country ?? COUNTRIES[0].country,
   destinationCountry: findCountry("United Arab Emirates")?.country ?? COUNTRIES[0].country,
   licenceNumber: "",
-  licenceClass: "",
+  classes: [],
+  classOther: "",
   issueDate: "",
   expiryDate: "",
 });
@@ -98,6 +109,13 @@ async function call<T>(url: string, method: string, body?: unknown): Promise<T> 
   if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
   return data;
 }
+
+const star = (
+  <b className="req" aria-hidden="true">
+    {" "}
+    *
+  </b>
+);
 
 export default function CheckoutForm() {
   const params = useSearchParams();
@@ -158,7 +176,8 @@ export default function CheckoutForm() {
         licenceCountry: next.applicant.licenceCountry,
         destinationCountry: next.destinationCountry || next.applicant.licenceCountry,
         licenceNumber: next.applicant.licenceNumber,
-        licenceClass: next.applicant.licenceClass,
+        classes: next.applicant.licenceClass.split(", ").filter((item) => CODES.includes(item)),
+        classOther: next.applicant.licenceClass.split(", ").filter((item) => !CODES.includes(item)).join(", "),
         issueDate: next.applicant.issueDate,
         expiryDate: next.applicant.expiryDate,
       });
@@ -246,7 +265,7 @@ export default function CheckoutForm() {
       licenceCountry: details.licenceCountry,
       destinationCountry: details.destinationCountry,
       licenceNumber: details.licenceNumber,
-      licenceClass: details.licenceClass,
+      licenceClass: [...CODES.filter((code) => details.classes.includes(code)), details.classOther.trim()].filter(Boolean).join(", "),
       issueDate: details.issueDate,
       expiryDate: details.expiryDate,
     });
@@ -293,15 +312,21 @@ export default function CheckoutForm() {
 
   const text = (key: keyof Details, label: string, type = "text", autoComplete?: string) => (
     <label className="field">
-      <span>{label}</span>
+      <span>
+        {label}
+        {star}
+      </span>
       <input type={type} required value={details[key]} autoComplete={autoComplete} onChange={(event) => setDetail(key, event.target.value)} />
     </label>
   );
 
   const countrySelect = (key: "licenceCountry" | "destinationCountry", label: string) => (
     <label className="field">
-      <span>{label}</span>
-      <select value={details[key]} onChange={(event) => setDetail(key, event.target.value)}>
+      <span>
+        {label}
+        {star}
+      </span>
+      <select required value={details[key]} onChange={(event) => setDetail(key, event.target.value)}>
         {COUNTRIES.map((country) => (
           <option key={country.code} value={country.country}>
             {country.country}
@@ -313,7 +338,10 @@ export default function CheckoutForm() {
 
   const shipText = (key: keyof Ship, label: string, required = true) => (
     <label className="field">
-      <span>{label}</span>
+      <span>
+        {label}
+        {required && star}
+      </span>
       <input required={required} value={ship[key]} onChange={(event) => setShipField(key, event.target.value)} />
     </label>
   );
@@ -326,13 +354,14 @@ export default function CheckoutForm() {
         </Link>
 
         <section className="co__section">
+          <p className="note co__reqnote">Fields marked <b className="req">*</b> are required.</p>
           <h2>Driver&apos;s information</h2>
           <div className="co__grid">
             <div className="co__full">{text("email", "Email", "email", "email")}</div>
             {text("firstName", "First name", "text", "given-name")}
             {text("lastName", "Last name", "text", "family-name")}
             <fieldset className="co__full co__dob">
-              <legend>Date of birth</legend>
+              <legend>Date of birth{star}</legend>
               <select aria-label="Month" required value={details.dobMonth} onChange={(event) => setDetail("dobMonth", event.target.value)}>
                 <option value="">Month</option>
                 {MONTHS.map((month, index) => (
@@ -367,13 +396,34 @@ export default function CheckoutForm() {
           <div className="co__grid">
             <div className="co__full">{countrySelect("licenceCountry", "Country that issued your licence")}</div>
             {text("licenceNumber", "Licence number")}
-            {text("licenceClass", "Licence class")}
             {text("issueDate", "Issue date", "date")}
             {text("expiryDate", "Expiry date", "date")}
           </div>
+          <fieldset className="co__classes">
+            <legend>Licence classes{star}</legend>
+            <p className="note">Select all that appear on your licence.</p>
+            {CLASSES.map(([code, label, icon]) => (
+              <label key={code} className="co__class">
+                <input
+                  type="checkbox"
+                  checked={details.classes.includes(code)}
+                  onChange={(event) => setDetail("classes", event.target.checked ? [...details.classes, code] : details.classes.filter((item) => item !== code))}
+                />
+                <b>{code}</b>
+                <span>{label}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+              </label>
+            ))}
+            <label className="field">
+              <span>Other class, as written on your licence</span>
+              <input value={details.classOther} maxLength={20} onChange={(event) => setDetail("classOther", event.target.value)} />
+            </label>
+          </fieldset>
           <label className="co__check">
             <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
-            <span>This licence is valid and has not expired. If it has expired, we cannot continue.</span>
+            <span>This licence is valid and has not expired. If it has expired, we cannot continue.{star}</span>
           </label>
         </section>
 
@@ -390,7 +440,10 @@ export default function CheckoutForm() {
                     accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
                     onChange={(event) => pickFile(type, event.target.files?.[0])}
                   />
-                  <strong>{label}</strong>
+                  <strong>
+                    {label}
+                    {star}
+                  </strong>
                   <span>{name || "Click to upload or drag and drop"}</span>
                 </label>
               );
@@ -437,7 +490,7 @@ export default function CheckoutForm() {
               {shipText("shipRegion", "Region", false)}
               {shipText("shipPostal", "Postal code")}
               <label className="field">
-                <span>Country</span>
+                <span>Country{star}</span>
                 <select required value={ship.shipCountry} onChange={(event) => setShipField("shipCountry", event.target.value)}>
                   <option value="">Choose a country</option>
                   {COUNTRIES.map((country) => (

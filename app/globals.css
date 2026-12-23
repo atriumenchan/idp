@@ -255,13 +255,23 @@ button { cursor: pointer; }
 .co__back:hover { color: var(--ink); }
 .co__section { padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--rule); }
 .co__section h2 { font-size: 1.5rem; margin-bottom: 18px; }
+  .req { color: #b42318; font-weight: 700; }
+  .co__reqnote { margin-bottom: 12px; }
 .co__sub { font-size: 1.05rem; margin: 24px 0 12px; }
 .co__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
 .co__full { grid-column: 1 / -1; }
 .co__dob { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .co__dob legend { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; padding: 0; grid-column: 1 / -1; }
 .co__dob select, .co select { min-height: 48px; padding: 10px 14px; border: 1px solid var(--field); border-radius: 10px; background: var(--card); width: 100%; }
-.co__check { display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; font-size: 0.95rem; }
+  .co__classes { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; display: grid; gap: 10px; }
+  .co__classes legend { font-weight: 700; font-size: 1.05rem; padding: 0; margin-bottom: 4px; }
+  .co__class { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--rule); border-radius: 12px; cursor: pointer; }
+  .co__class:has(input:checked) { border-color: var(--road); background: var(--tint); }
+  .co__class input { width: 20px; height: 20px; accent-color: var(--road); flex: none; }
+  .co__class b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: var(--road); color: var(--on-road); flex: none; }
+  .co__class span { flex: 1; font-weight: 600; }
+  .co__class svg { width: 34px; height: 34px; flex: none; fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .co__check { display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; font-size: 0.95rem; }
 .co__check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--road); flex: none; }
 .co__drops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .co__drop { position: relative; display: grid; gap: 4px; justify-items: center; text-align: center; padding: 28px 16px; border: 2px dashed var(--field); border-radius: var(--r); min-width: 0; transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease); }

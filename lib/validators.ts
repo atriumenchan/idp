@@ -18,7 +18,7 @@ export const detailsSchema = z
     licenceCountry: z.string().trim(),
     destinationCountry: z.string().trim(),
     licenceNumber: z.string().trim().min(3, "Enter the licence number").max(40),
-    licenceClass: z.string().trim().min(1, "Enter the licence class").max(20),
+    licenceClass: z.string().trim().min(1, "Choose at least one licence class").max(40),
     issueDate: day,
     expiryDate: day,
   })
