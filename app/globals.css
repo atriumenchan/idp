@@ -255,6 +255,10 @@ button { cursor: pointer; }
 .co__back:hover { color: var(--ink); }
 .co__section { padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--rule); }
 .co__section h2 { font-size: 1.5rem; margin-bottom: 18px; }
+.co__destnote { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; padding: 14px 16px; border-radius: 10px; border: 1px solid #c5ddf5; background: #f0f7ff; color: #1e293b; font-size: 0.95rem; line-height: 1.55; }
+.co__destnote__icon { flex: none; color: #0d6efd; font-size: 1.15rem; font-weight: 800; line-height: 1.4; }
+.co__destnote p { margin: 0; }
+.co__destnote strong { font-weight: 700; color: inherit; }
   .req { color: #b42318; font-weight: 700; }
   .co__reqnote { margin-bottom: 12px; }
 .co__sub { font-size: 1.05rem; margin: 24px 0 12px; }

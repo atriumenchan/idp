@@ -90,8 +90,8 @@ const emptyDetails = (): Details => ({
   dobMonth: "",
   dobDay: "",
   dobYear: "",
-  licenceCountry: findCountry("United States")?.country ?? COUNTRIES[0].country,
-  destinationCountry: findCountry("United Arab Emirates")?.country ?? COUNTRIES[0].country,
+  licenceCountry: findCountry("India")?.country ?? COUNTRIES[0].country,
+  destinationCountry: findCountry("United States")?.country ?? COUNTRIES[0].country,
   licenceNumber: "",
   classes: [],
   classOther: "",
@@ -117,6 +117,14 @@ const star = (
   </b>
 );
 
+function displayCountryName(name: string) {
+  return name === "United States" ? "United States of America" : name;
+}
+
+function countryOptionLabel(code: string, name: string) {
+  return `${code} ${displayCountryName(name)}`;
+}
+
 export default function CheckoutForm() {
   const params = useSearchParams();
   const currency = useCurrency();
@@ -137,6 +145,7 @@ export default function CheckoutForm() {
   const total = moneyFromUsdCents(usdCentsFor(delivery, years), currency);
   const thisYear = new Date().getFullYear();
   const birthYears = useMemo(() => Array.from({ length: 86 }, (_, index) => String(thisYear - 15 - index)), [thisYear]);
+  const destinationName = useMemo(() => displayCountryName(details.destinationCountry), [details.destinationCountry]);
 
   useEffect(() => {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
@@ -320,16 +329,16 @@ export default function CheckoutForm() {
     </label>
   );
 
-  const countrySelect = (key: "licenceCountry" | "destinationCountry", label: string) => (
+  const countrySelect = (key: "licenceCountry" | "destinationCountry", label: string, requiredLabel = true) => (
     <label className="field">
       <span>
         {label}
-        {star}
+        {requiredLabel && star}
       </span>
       <select required value={details[key]} onChange={(event) => setDetail(key, event.target.value)}>
         {COUNTRIES.map((country) => (
           <option key={country.code} value={country.country}>
-            {country.country}
+            {countryOptionLabel(country.code, country.country)}
           </option>
         ))}
       </select>
@@ -352,6 +361,28 @@ export default function CheckoutForm() {
         <Link href="/" className="co__back">
           ← Back to home
         </Link>
+
+        <section className="co__section">
+          <h2>Choose a plan that fits</h2>
+          <div className="co__grid">
+            {countrySelect("licenceCountry", "Which country issued your license?", true)}
+            {countrySelect("destinationCountry", "Destination country?", false)}
+          </div>
+          {details.destinationCountry ? (
+            <div className="co__destnote" role="status">
+              <span className="co__destnote__icon" aria-hidden="true">
+                ✓
+              </span>
+              <p>
+                <strong>
+                  Our International Driving Permit works in {destinationName}.
+                </strong>{" "}
+                The accepted formats include a Printed and Digital IDP valid for 1-3 years, or a Digital Only IDP along with a valid
+                driver&apos;s license.
+              </p>
+            </div>
+          ) : null}
+        </section>
 
         <section className="co__section">
           <p className="note co__reqnote">Fields marked <b className="req">*</b> are required.</p>
@@ -394,7 +425,6 @@ export default function CheckoutForm() {
           <h2>Licence details</h2>
           <p className="note">Enter them exactly as they appear on the valid licence you already hold.</p>
           <div className="co__grid">
-            <div className="co__full">{countrySelect("licenceCountry", "Country that issued your licence")}</div>
             {text("licenceNumber", "Licence number")}
             {text("issueDate", "Issue date", "date")}
             {text("expiryDate", "Expiry date", "date")}
@@ -453,7 +483,6 @@ export default function CheckoutForm() {
 
         <section className="co__section">
           <h2>Choose a package</h2>
-          {countrySelect("destinationCountry", "Country you are visiting")}
           <h3 className="co__sub">Access period</h3>
           <div className="co__tabs" role="group" aria-label="Access period">
             {([1, 2, 3] as const).map((option) => (
