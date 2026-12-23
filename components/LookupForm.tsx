@@ -33,7 +33,7 @@ export default function LookupForm() {
   return (
     <form className="panel form" onSubmit={onSubmit}>
       <label className="field">
-        <span>Order id</span>
+        <span>Order number</span>
         <input name="orderId" required autoComplete="off" />
       </label>
       <label className="field">

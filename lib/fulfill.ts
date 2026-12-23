@@ -1,6 +1,10 @@
 import "server-only";
 import { prisma } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
+import { formatMoney } from "@/lib/currencies";
+import { orderReadyEmail } from "@/lib/email-templates";
+import { orderNumber } from "@/lib/order-ref";
+import { deliveryLabel } from "@/lib/pricing";
 import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from "@/lib/copy";
 import { renderTranslationPdf } from "@/lib/pdf/render";
 import { newObjectKey, putPrivateObject, readPrivateObject, signedDownloadUrl } from "@/lib/storage";
@@ -47,7 +51,7 @@ export async function ensureDocument(orderId: string, force = false) {
     expiryDate: day(order.applicant.expiryDate),
     validityYears: order.validityYears,
     preparedOn: day(new Date()),
-    reference: order.id.slice(-8).toUpperCase(),
+    reference: orderNumber(order.id),
     portrait,
     portraitFormat: portraitKind,
   });
@@ -59,23 +63,25 @@ export async function ensureDocument(orderId: string, force = false) {
 export async function emailLatestDocument(orderId: string, origin: string) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
-    include: { documents: { orderBy: { version: "desc" }, take: 1 } },
+    include: { applicant: true, documents: { orderBy: { version: "desc" }, take: 1 } },
   });
   if (!order) throw new Error("Order not found");
   const document = order.documents[0] ?? (await ensureDocument(orderId));
   const pageUrl = `${origin}/order/${order.id}?token=${order.accessToken}`;
   const fileUrl = await signedDownloadUrl(document.pdfKey, origin, 60 * 60);
-  const result = await sendEmail({
-    to: order.email,
-    subject: `${PRODUCT_NAME}: your file is ready`,
-    text: [
-      `Your translation file is ready.`,
-      PRODUCT_DESCRIPTION,
-      `Order page: ${pageUrl}`,
-      `Direct download (expires in one hour): ${fileUrl}`,
-    ].join("\n\n"),
-    html: `<p>Your translation file is ready.</p><p>${PRODUCT_DESCRIPTION}</p><p><a href="${pageUrl}">Open your order</a></p><p><a href="${fileUrl}">Download the file</a> (this link expires in one hour).</p>`,
+  const message = orderReadyEmail({
+    productName: PRODUCT_NAME,
+    name: order.applicant?.fullName || "there",
+    orderNumber: orderNumber(order.id),
+    packageLabel: deliveryLabel(order.deliveryType),
+    years: order.validityYears,
+    amount: formatMoney(order.amountCents, order.currency),
+    pageUrl,
+    fileUrl,
+    contactUrl: `${origin}/contact`,
+    description: PRODUCT_DESCRIPTION,
   });
+  const result = await sendEmail({ to: order.email, ...message });
   if (result.ok) {
     await prisma.order.update({ where: { id: order.id }, data: { emailedAt: new Date() } });
   }

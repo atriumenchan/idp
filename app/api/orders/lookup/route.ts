@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { clientIp, jsonError, requestOrigin } from "@/lib/http";
 import { rateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { idSuffixFromNumber } from "@/lib/order-ref";
 import { signedDownloadUrl } from "@/lib/storage";
 import { lookupSchema } from "@/lib/validators";
 
@@ -11,12 +12,12 @@ export async function POST(req: Request) {
   if (!limited.ok) return rateLimitResponse(limited.retryAfter);
   const parsed = lookupSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return jsonError("Enter the order id and email", 400);
-  const order = await prisma.order
-    .findUnique({
-      where: { id: parsed.data.orderId },
-      include: { documents: { orderBy: { version: "desc" }, take: 1 } },
-    })
-    .catch(() => null);
+  const suffix = idSuffixFromNumber(parsed.data.orderId);
+  const include = { documents: { orderBy: { version: "desc" as const }, take: 1 } };
+  const order = await (suffix
+    ? prisma.order.findFirst({ where: { id: { endsWith: suffix }, email: { equals: parsed.data.email, mode: "insensitive" } }, include })
+    : prisma.order.findUnique({ where: { id: parsed.data.orderId }, include })
+  ).catch(() => null);
   if (!order || order.email.toLowerCase() !== parsed.data.email.toLowerCase()) {
     return jsonError("No order matches that email and id", 404);
   }
