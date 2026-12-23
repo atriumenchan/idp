@@ -52,6 +52,7 @@ export const planSchema = z
     deliveryType: z.enum(["digital", "print_digital"]),
     validityYears: z.coerce.number().refine((value) => value === 1 || value === 2 || value === 3, "Choose 1, 2, or 3 years"),
     currency: z.string().trim().toLowerCase(),
+    rush: z.boolean().optional().default(false),
     shipName: z.string().trim().max(120).optional().or(z.literal("")),
     shipLine1: z.string().trim().max(160).optional().or(z.literal("")),
     shipLine2: z.string().trim().max(160).optional().or(z.literal("")),

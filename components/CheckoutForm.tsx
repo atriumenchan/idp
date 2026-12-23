@@ -7,7 +7,7 @@ import { moneyFromUsdCents, setCurrency, useCurrency } from "@/components/curren
 import { PLANS } from "@/lib/content";
 import { COUNTRIES, findCountry } from "@/lib/countries";
 import { isCurrencyCode } from "@/lib/currencies";
-import { usdCentsFor, type DeliveryType, type ValidityYears } from "@/lib/pricing";
+import { RUSH_USD_CENTS, isRushPlan, usdCentsFor, type DeliveryType, type ValidityYears } from "@/lib/pricing";
 import { detailsSchema, planSchema } from "@/lib/validators";
 
 const STORAGE_KEY = "halden-order";
@@ -35,6 +35,7 @@ type OrderView = {
   email: string;
   validityYears: number;
   deliveryType: DeliveryType;
+  plan: string;
   currency: string;
   planSelected: boolean;
   destinationCountry: string | null;
@@ -48,13 +49,6 @@ type OrderView = {
     issueDate: string;
     expiryDate: string;
   } | null;
-  shipName: string | null;
-  shipLine1: string | null;
-  shipLine2: string | null;
-  shipCity: string | null;
-  shipRegion: string | null;
-  shipPostal: string | null;
-  shipCountry: string | null;
 };
 
 type Details = {
@@ -69,18 +63,12 @@ type Details = {
   licenceNumber: string;
   classes: string[];
   classOther: string;
-  issueDate: string;
-  expiryDate: string;
-};
-
-type Ship = {
-  shipName: string;
-  shipLine1: string;
-  shipLine2: string;
-  shipCity: string;
-  shipRegion: string;
-  shipPostal: string;
-  shipCountry: string;
+  issueMonth: string;
+  issueDay: string;
+  issueYear: string;
+  expiryMonth: string;
+  expiryDay: string;
+  expiryYear: string;
 };
 
 const emptyDetails = (): Details => ({
@@ -95,13 +83,32 @@ const emptyDetails = (): Details => ({
   licenceNumber: "",
   classes: [],
   classOther: "",
-  issueDate: "",
-  expiryDate: "",
+  issueMonth: "",
+  issueDay: "",
+  issueYear: "",
+  expiryMonth: "",
+  expiryDay: "",
+  expiryYear: "",
 });
 
-const emptyShip = (): Ship => ({ shipName: "", shipLine1: "", shipLine2: "", shipCity: "", shipRegion: "", shipPostal: "", shipCountry: "" });
-
 const pad = (value: string) => value.padStart(2, "0");
+
+function splitIsoDay(value: string) {
+  const [year = "", month = "", day = ""] = value.split("-");
+  return {
+    year,
+    month: String(Number(month) || ""),
+    day: String(Number(day) || ""),
+  };
+}
+
+function isRealDay(year: string, month: string, day: string) {
+  const y = Number(year);
+  const m = Number(month);
+  const d = Number(day);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
 
 async function call<T>(url: string, method: string, body?: unknown): Promise<T> {
   const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
@@ -129,22 +136,23 @@ export default function CheckoutForm() {
   const params = useSearchParams();
   const currency = useCurrency();
   const [details, setDetails] = useState<Details>(emptyDetails);
-  const [ship, setShip] = useState<Ship>(emptyShip);
   const [confirmed, setConfirmed] = useState(false);
   const [pending, setPending] = useState<Partial<Record<UploadType, File>>>({});
   const [saved, setSaved] = useState<Partial<Record<UploadType, boolean>>>({});
-  const [plan, setPlan] = useState(0);
   const [years, setYears] = useState<ValidityYears>(1);
+  const [rush, setRush] = useState(false);
   const [order, setOrder] = useState<OrderView | null>(null);
   const [token, setToken] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const delivery: DeliveryType = PLANS[plan].delivery;
-  const print = delivery === "print_digital";
-  const total = moneyFromUsdCents(usdCentsFor(delivery, years), currency);
+  const delivery: DeliveryType = "digital";
+  const total = moneyFromUsdCents(usdCentsFor(delivery, years, rush), currency);
+  const rushPrice = moneyFromUsdCents(RUSH_USD_CENTS, currency);
   const thisYear = new Date().getFullYear();
   const birthYears = useMemo(() => Array.from({ length: 86 }, (_, index) => String(thisYear - 15 - index)), [thisYear]);
+  const issueYears = useMemo(() => Array.from({ length: 51 }, (_, index) => String(thisYear - index)), [thisYear]);
+  const expiryYears = useMemo(() => Array.from({ length: 26 }, (_, index) => String(thisYear + index)), [thisYear]);
   const destinationName = useMemo(() => displayCountryName(details.destinationCountry), [details.destinationCountry]);
 
   useEffect(() => {
@@ -157,15 +165,12 @@ export default function CheckoutForm() {
     const licence = params.get("licenceCountry");
     const destination = params.get("destination");
     const requestedYears = Number(params.get("years"));
-    const requestedDelivery = params.get("delivery");
     setDetails((current) => ({
       ...current,
       licenceCountry: licence && findCountry(licence) ? licence : current.licenceCountry,
       destinationCountry: destination && findCountry(destination) ? destination : current.destinationCountry,
     }));
     if (requestedYears === 1 || requestedYears === 2 || requestedYears === 3) setYears(requestedYears);
-    if (requestedDelivery === "digital") setPlan(1);
-    if (requestedDelivery === "print_digital") setPlan(0);
     // Prefill once from the link, unless a draft order is already in this tab.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -174,34 +179,31 @@ export default function CheckoutForm() {
     setOrder(next);
     if (next.applicant) {
       const [first, ...rest] = next.applicant.fullName.split(" ");
-      const [year = "", month = "", day = ""] = next.applicant.dob.split("-");
+      const dob = splitIsoDay(next.applicant.dob);
+      const issue = splitIsoDay(next.applicant.issueDate);
+      const expiry = splitIsoDay(next.applicant.expiryDate);
       setDetails({
         email: next.email,
         firstName: first,
         lastName: rest.join(" "),
-        dobYear: year,
-        dobMonth: String(Number(month) || ""),
-        dobDay: String(Number(day) || ""),
+        dobYear: dob.year,
+        dobMonth: dob.month,
+        dobDay: dob.day,
         licenceCountry: next.applicant.licenceCountry,
         destinationCountry: next.destinationCountry || next.applicant.licenceCountry,
         licenceNumber: next.applicant.licenceNumber,
         classes: next.applicant.licenceClass.split(", ").filter((item) => CODES.includes(item)),
         classOther: next.applicant.licenceClass.split(", ").filter((item) => !CODES.includes(item)).join(", "),
-        issueDate: next.applicant.issueDate,
-        expiryDate: next.applicant.expiryDate,
+        issueYear: issue.year,
+        issueMonth: issue.month,
+        issueDay: issue.day,
+        expiryYear: expiry.year,
+        expiryMonth: expiry.month,
+        expiryDay: expiry.day,
       });
     }
-    setShip({
-      shipName: next.shipName || "",
-      shipLine1: next.shipLine1 || "",
-      shipLine2: next.shipLine2 || "",
-      shipCity: next.shipCity || "",
-      shipRegion: next.shipRegion || "",
-      shipPostal: next.shipPostal || "",
-      shipCountry: next.shipCountry || "",
-    });
     if (next.planSelected) {
-      setPlan(next.deliveryType === "digital" ? 1 : 0);
+      setRush(isRushPlan(next.plan || ""));
       if (next.validityYears === 1 || next.validityYears === 2 || next.validityYears === 3) setYears(next.validityYears);
     }
     setSaved((current) => {
@@ -224,19 +226,6 @@ export default function CheckoutForm() {
   }
 
   const setDetail = <K extends keyof Details>(key: K, value: Details[K]) => setDetails((current) => ({ ...current, [key]: value }));
-  const setShipField = <K extends keyof Ship>(key: K, value: Ship[K]) => setShip((current) => ({ ...current, [key]: value }));
-
-  function choosePlan(index: number) {
-    setPlan(index);
-    if (PLANS[index].delivery === "print_digital") {
-      setShip((current) => ({
-        ...current,
-        shipName: current.shipName || `${details.firstName} ${details.lastName}`.trim(),
-        shipCountry: current.shipCountry || details.destinationCountry,
-      }));
-    }
-  }
-
   function pickFile(type: UploadType, file: File | undefined) {
     if (!file) return;
     const allowed = file.type === "image/jpeg" || file.type === "image/png" || file.type === "application/pdf";
@@ -267,6 +256,11 @@ export default function CheckoutForm() {
     setError("");
     if (!confirmed) return setError("Confirm that the licence is valid and has not expired.");
     if (!details.dobYear || !details.dobMonth || !details.dobDay) return setError("Choose the date of birth.");
+    if (!details.issueYear || !details.issueMonth || !details.issueDay) return setError("Choose the issue date.");
+    if (!details.expiryYear || !details.expiryMonth || !details.expiryDay) return setError("Choose the expiry date.");
+    if (!isRealDay(details.dobYear, details.dobMonth, details.dobDay)) return setError("Use a real date of birth.");
+    if (!isRealDay(details.issueYear, details.issueMonth, details.issueDay)) return setError("Use a real issue date.");
+    if (!isRealDay(details.expiryYear, details.expiryMonth, details.expiryDay)) return setError("Use a real expiry date.");
     const parsed = detailsSchema.safeParse({
       email: details.email,
       fullName: `${details.firstName} ${details.lastName}`.trim(),
@@ -275,8 +269,8 @@ export default function CheckoutForm() {
       destinationCountry: details.destinationCountry,
       licenceNumber: details.licenceNumber,
       licenceClass: [...CODES.filter((code) => details.classes.includes(code)), details.classOther.trim()].filter(Boolean).join(", "),
-      issueDate: details.issueDate,
-      expiryDate: details.expiryDate,
+      issueDate: `${details.issueYear}-${pad(details.issueMonth)}-${pad(details.issueDay)}`,
+      expiryDate: `${details.expiryYear}-${pad(details.expiryMonth)}-${pad(details.expiryDay)}`,
     });
     if (!parsed.success) return setError(parsed.error.issues[0]?.message || "Check the form and try again.");
     if (FILES.some(([type]) => !pending[type] && !saved[type])) return setError("Add the front, the back, and a portrait photo.");
@@ -284,7 +278,7 @@ export default function CheckoutForm() {
       deliveryType: delivery,
       validityYears: years,
       currency,
-      ...(print ? ship : emptyShip()),
+      rush,
     });
     if (!planParsed.success) return setError(planParsed.error.issues[0]?.message || "Check the delivery details.");
 
@@ -319,7 +313,7 @@ export default function CheckoutForm() {
     }
   }
 
-  const text = (key: keyof Details, label: string, type = "text", autoComplete?: string) => (
+  const text = (key: "email" | "firstName" | "lastName" | "licenceNumber", label: string, type = "text", autoComplete?: string) => (
     <label className="field">
       <span>
         {label}
@@ -327,6 +321,46 @@ export default function CheckoutForm() {
       </span>
       <input type={type} required value={details[key]} autoComplete={autoComplete} onChange={(event) => setDetail(key, event.target.value)} />
     </label>
+  );
+
+  const dateSelects = (
+    legend: string,
+    prefix: string,
+    monthKey: "dobMonth" | "issueMonth" | "expiryMonth",
+    dayKey: "dobDay" | "issueDay" | "expiryDay",
+    yearKey: "dobYear" | "issueYear" | "expiryYear",
+    years: string[],
+  ) => (
+    <fieldset className="co__full co__dob">
+      <legend>
+        {legend}
+        {star}
+      </legend>
+      <select aria-label={prefix === "Birth" ? "Month" : `${prefix} month`} required value={details[monthKey]} onChange={(event) => setDetail(monthKey, event.target.value)}>
+        <option value="">Month</option>
+        {MONTHS.map((month, index) => (
+          <option key={month} value={String(index + 1)}>
+            {month}
+          </option>
+        ))}
+      </select>
+      <select aria-label={prefix === "Birth" ? "Day" : `${prefix} day`} required value={details[dayKey]} onChange={(event) => setDetail(dayKey, event.target.value)}>
+        <option value="">Day</option>
+        {Array.from({ length: 31 }, (_, index) => (
+          <option key={index + 1} value={String(index + 1)}>
+            {index + 1}
+          </option>
+        ))}
+      </select>
+      <select aria-label={prefix === "Birth" ? "Year" : `${prefix} year`} required value={details[yearKey]} onChange={(event) => setDetail(yearKey, event.target.value)}>
+        <option value="">Year</option>
+        {years.map((year) => (
+          <option key={year} value={year}>
+            {year}
+          </option>
+        ))}
+      </select>
+    </fieldset>
   );
 
   const countrySelect = (key: "licenceCountry" | "destinationCountry", label: string, requiredLabel = true) => (
@@ -342,16 +376,6 @@ export default function CheckoutForm() {
           </option>
         ))}
       </select>
-    </label>
-  );
-
-  const shipText = (key: keyof Ship, label: string, required = true) => (
-    <label className="field">
-      <span>
-        {label}
-        {required && star}
-      </span>
-      <input required={required} value={ship[key]} onChange={(event) => setShipField(key, event.target.value)} />
     </label>
   );
 
@@ -377,8 +401,7 @@ export default function CheckoutForm() {
                 <strong>
                   Our International Driving Permit works in {destinationName}.
                 </strong>{" "}
-                The accepted formats include a Printed and Digital IDP valid for 1-3 years, or a Digital Only IDP along with a valid
-                driver&apos;s license.
+                The accepted format is a Digital IDP along with a valid driver&apos;s license. Print copies are not available right now.
               </p>
             </div>
           ) : null}
@@ -391,33 +414,7 @@ export default function CheckoutForm() {
             <div className="co__full">{text("email", "Email", "email", "email")}</div>
             {text("firstName", "First name", "text", "given-name")}
             {text("lastName", "Last name", "text", "family-name")}
-            <fieldset className="co__full co__dob">
-              <legend>Date of birth{star}</legend>
-              <select aria-label="Month" required value={details.dobMonth} onChange={(event) => setDetail("dobMonth", event.target.value)}>
-                <option value="">Month</option>
-                {MONTHS.map((month, index) => (
-                  <option key={month} value={String(index + 1)}>
-                    {month}
-                  </option>
-                ))}
-              </select>
-              <select aria-label="Day" required value={details.dobDay} onChange={(event) => setDetail("dobDay", event.target.value)}>
-                <option value="">Day</option>
-                {Array.from({ length: 31 }, (_, index) => (
-                  <option key={index + 1} value={String(index + 1)}>
-                    {index + 1}
-                  </option>
-                ))}
-              </select>
-              <select aria-label="Year" required value={details.dobYear} onChange={(event) => setDetail("dobYear", event.target.value)}>
-                <option value="">Year</option>
-                {birthYears.map((year) => (
-                  <option key={year} value={year}>
-                    {year}
-                  </option>
-                ))}
-              </select>
-            </fieldset>
+            {dateSelects("Date of birth", "Birth", "dobMonth", "dobDay", "dobYear", birthYears)}
           </div>
         </section>
 
@@ -425,9 +422,9 @@ export default function CheckoutForm() {
           <h2>Licence details</h2>
           <p className="note">Enter them exactly as they appear on the valid licence you already hold.</p>
           <div className="co__grid">
-            {text("licenceNumber", "Licence number")}
-            {text("issueDate", "Issue date", "date")}
-            {text("expiryDate", "Expiry date", "date")}
+            <div className="co__full">{text("licenceNumber", "Licence number")}</div>
+            {dateSelects("Issue date", "Issue", "issueMonth", "issueDay", "issueYear", issueYears)}
+            {dateSelects("Expiry date", "Expiry", "expiryMonth", "expiryDay", "expiryYear", expiryYears)}
           </div>
           <fieldset className="co__classes">
             <legend>Licence classes{star}</legend>
@@ -495,8 +492,8 @@ export default function CheckoutForm() {
             ))}
           </div>
           <div className="co__plans">
-            {PLANS.map((item, index) => (
-              <button key={item.id} type="button" aria-pressed={plan === index} onClick={() => choosePlan(index)}>
+            {PLANS.map((item) => (
+              <button key={item.id} type="button" aria-pressed="true">
                 <span className="co__kind">{item.kind}</span>
                 <strong>{item.name}</strong>
                 <span className="co__price">{moneyFromUsdCents(usdCentsFor(item.delivery, years), currency)}</span>
@@ -505,32 +502,16 @@ export default function CheckoutForm() {
                     <li key={line}>{line}</li>
                   ))}
                 </ul>
-                <span className="co__pick">{plan === index ? "Selected" : "Select"}</span>
+                <span className="co__pick">Selected</span>
               </button>
             ))}
           </div>
-          {print && (
-            <div className="co__grid co__ship">
-              <h3 className="co__sub co__full">Where should we post the card?</h3>
-              {shipText("shipName", "Name on the delivery")}
-              {shipText("shipLine1", "Address line 1")}
-              {shipText("shipLine2", "Address line 2", false)}
-              {shipText("shipCity", "City")}
-              {shipText("shipRegion", "Region", false)}
-              {shipText("shipPostal", "Postal code")}
-              <label className="field">
-                <span>Country{star}</span>
-                <select required value={ship.shipCountry} onChange={(event) => setShipField("shipCountry", event.target.value)}>
-                  <option value="">Choose a country</option>
-                  {COUNTRIES.map((country) => (
-                    <option key={country.code} value={country.country}>
-                      {country.country}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-          )}
+          <label className="co__check co__rush">
+            <input type="checkbox" checked={rush} onChange={(event) => setRush(event.target.checked)} />
+            <span>
+              Need it in under 3 minutes? Pay an extra {rushPrice}. Standard digital delivery is included without this fee.
+            </span>
+          </label>
         </section>
 
         {error ? (
@@ -563,14 +544,12 @@ export default function CheckoutForm() {
           </div>
           <div>
             <dt>Package</dt>
-            <dd>{PLANS[plan].name}</dd>
+            <dd>Digital IDP</dd>
           </div>
-          {print && (
-            <div>
-              <dt>Printed card</dt>
-              <dd>Posted to you</dd>
-            </div>
-          )}
+          <div>
+            <dt>Delivery</dt>
+            <dd>{rush ? `Under 3 minutes · +${rushPrice}` : "Standard digital"}</dd>
+          </div>
         </dl>
         <p className="co__total">
           <span>Total</span>

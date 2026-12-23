@@ -4,7 +4,7 @@ import type { DeliveryType, Order, Applicant, Upload, Document } from "@prisma/c
 import { prisma } from "@/lib/db";
 import { convertFromUsdCents, isCurrencyCode } from "@/lib/currencies";
 import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from "@/lib/copy";
-import { isValidityYears, planId, usdCentsFor, type DeliveryType as PlanDelivery } from "@/lib/pricing";
+import { isRushPlan, isValidityYears, planId, usdCentsFor, type DeliveryType as PlanDelivery } from "@/lib/pricing";
 import { getStripe } from "@/lib/stripe";
 import { objectExists } from "@/lib/storage";
 import type { detailsSchema, planSchema } from "@/lib/validators";
@@ -139,9 +139,9 @@ export async function updatePlan(orderId: string, input: z.infer<typeof planSche
   if (!isCurrencyCode(input.currency) || !isValidityYears(input.validityYears)) {
     throw new Error("Choose a listed plan");
   }
-  const delivery = input.deliveryType as PlanDelivery;
-  const amountCents = convertFromUsdCents(usdCentsFor(delivery, input.validityYears), input.currency);
-  const print = delivery === "print_digital";
+  const delivery: PlanDelivery = "digital";
+  const rush = Boolean(input.rush);
+  const amountCents = convertFromUsdCents(usdCentsFor(delivery, input.validityYears, rush), input.currency);
   await prisma.order.update({
     where: { id: orderId },
     data: {
@@ -149,15 +149,15 @@ export async function updatePlan(orderId: string, input: z.infer<typeof planSche
       validityYears: input.validityYears,
       currency: input.currency,
       amountCents,
-      plan: planId(delivery, input.validityYears),
+      plan: planId(delivery, input.validityYears, rush),
       planSelected: true,
-      shipName: print ? input.shipName || null : null,
-      shipLine1: print ? input.shipLine1 || null : null,
-      shipLine2: print ? input.shipLine2 || null : null,
-      shipCity: print ? input.shipCity || null : null,
-      shipRegion: print ? input.shipRegion || null : null,
-      shipPostal: print ? input.shipPostal || null : null,
-      shipCountry: print ? input.shipCountry || null : null,
+      shipName: null,
+      shipLine1: null,
+      shipLine2: null,
+      shipCity: null,
+      shipRegion: null,
+      shipPostal: null,
+      shipCountry: null,
     },
   });
 }
@@ -193,10 +193,11 @@ export async function createCheckout(orderId: string, origin: string) {
   }
   if (order.status === "refunded") throw new Error("This order was refunded");
 
-  const amountCents = convertFromUsdCents(usdCentsFor(order.deliveryType, years), order.currency);
+  const rush = isRushPlan(order.plan);
+  const amountCents = convertFromUsdCents(usdCentsFor(order.deliveryType, years, rush), order.currency);
   await prisma.order.update({
     where: { id: order.id },
-    data: { amountCents, plan: planId(order.deliveryType, years) },
+    data: { amountCents, plan: planId(order.deliveryType, years, rush) },
   });
 
   const stripe = getStripe();

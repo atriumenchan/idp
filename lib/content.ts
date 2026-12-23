@@ -17,22 +17,9 @@ export const LANGUAGES = [
 
 export const PLANS = [
   {
-    id: "print",
-    delivery: "print_digital",
-    kind: "Print + Digital",
-    name: "Print + Digital IDP",
-    items: [
-      "Booklet and card shipped to your address",
-      "Free shipping",
-      "Instant digital IDP by email",
-      "Replaces lost IDPs — free of charge",
-      "Recognised by major rental brands",
-    ],
-  },
-  {
     id: "digital",
     delivery: "digital",
-    kind: "Digital + Free Print",
+    kind: "Digital only",
     name: "Digital IDP",
     items: [
       "Instant digital IDP by email",
@@ -47,7 +34,7 @@ export const PLANS = [
 export const STEPS = [
   { title: "Request your IDP in minutes", text: "Complete the short online form with your licence details." },
   { title: "Upload your licence & ID photo", text: "Add the front, the back, and a portrait. JPG, PNG, or PDF, up to 8MB each." },
-  { title: "Access your digital permit", text: "Receive your digital International Driving Permit by email. Add print copy for booklet and card." },
+  { title: "Access your digital permit", text: "Receive your digital International Driving Permit by email. Need it in under 3 minutes? Add rush processing at checkout." },
 ];
 
 export const FACTS = [
@@ -89,8 +76,8 @@ export const FAQS = [
   ["Can I drive a motorbike with an IDP?", "Yes, if your domestic licence includes motorcycle privileges, your IDP reflects the same categories."],
   ["Can I use my IDP in the country where my domestic driving licence was issued?", "No. An IDP is intended for use abroad, not in your home country."],
   ["Who can apply for an IDP?", "Anyone who holds a valid domestic driving licence that has not expired."],
-  ["What is included in the IDP?", "Digital IDP, 12 month validity, 12 languages, optional print booklet and card."],
-  ["How fast will I receive my IDP?", "Digital IDPs are typically sent within minutes of confirmed payment."],
+  ["What is included in the IDP?", "Digital IDP, 12 month validity, and 12 languages. Print copies are not available right now."],
+  ["How fast will I receive my IDP?", "Digital IDPs are typically sent within minutes of confirmed payment. If you need it in under 3 minutes, add rush processing for an extra $19 at checkout."],
   ["Is an IDP a replacement for my domestic licence?", "No. You must carry both your valid domestic licence and your IDP when driving abroad."],
   ["How long is an IDP valid for?", "Your IDP is valid for 12 months from the date of issue."],
   ["What is your refund policy?", "A refund is available before the digital IDP is downloaded, or within 14 days of payment if it has not been downloaded."],
@@ -111,8 +98,8 @@ export const LEGAL: Record<string, { title: string; blocks: [string | null, stri
     title: "Privacy",
     blocks: [
       [null, "This page describes what International Driving Bureau stores when you use the site."],
-      ["What we collect", "If you apply, we store your email, licence details, destination country, and uploaded files (licence front, licence back, and portrait). If you choose print + digital, we store your shipping address. Payment cards are handled by Stripe."],
-      ["Why", "We use those details to issue your IDP, take payment, email the digital permit, and ship print copies when ordered."],
+      ["What we collect", "If you apply, we store your email, licence details, destination country, and uploaded files (licence front, licence back, and portrait). Payment cards are handled by Stripe."],
+      ["Why", "We use those details to issue your IDP, take payment, and email the digital permit."],
       ["Where files live", "Uploads and generated PDFs are stored in private storage. Downloads use short-lived links."],
       ["Cookies and local storage", "The currency menu stores your choice in local storage. Operator sign-in uses an httpOnly session cookie."],
       ["How long", "Digital IDP access follows the plan you choose. You can request deletion through the contact form."],
@@ -124,23 +111,23 @@ export const LEGAL: Record<string, { title: string; blocks: [string | null, stri
       [null, "By placing an order you request an International Driving Permit based on the licence details you submit. You confirm the licence is yours and the details are accurate."],
       [null, "You are responsible for carrying your valid domestic licence with your IDP abroad."],
       [null, "Prices are shown before payment and charged by Stripe in the currency on your order."],
-      [null, "Refunds follow the refund page. Shipping follows the shipping page."],
+      [null, "Refunds follow the refund page. Delivery is digital only for now."],
     ],
   },
   refund: {
     title: "Refunds",
     blocks: [
       [null, "You can ask for a refund before the digital IDP is downloaded, and within 14 days of the order date if it has not been downloaded."],
-      [null, "If you ordered a print copy, a refund is unavailable after the order is marked shipped."],
+      [null, "Print copies are not offered right now. Digital orders follow the download rule above."],
       [null, "Resending the digital IDP while the order is active is free."],
     ],
   },
   shipping: {
     title: "Shipping",
     blocks: [
-      [null, "Digital IDPs are emailed after payment is confirmed."],
-      [null, "Print + digital orders are posted to the address on your order. Delivery times vary by destination."],
-      [null, "Printed orders can be refunded only before they are marked shipped if the digital file has not been downloaded."],
+      [null, "Digital IDPs are emailed after payment is confirmed. Print delivery is paused for now."],
+      [null, "Standard digital delivery is included. Rush processing, for delivery in under 3 minutes, is an optional extra at checkout."],
+      [null, "A refund follows the refund page and depends on whether the digital file has been downloaded."],
     ],
   },
   "legal-disclaimer": {

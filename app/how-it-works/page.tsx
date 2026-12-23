@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "How it works" };
 export default function Page() {
   return (
     <>
-      <PageHead title="How it works" lead="Request your International Driving Permit in minutes. Digital IDP by email, with optional print booklet and card." />
+      <PageHead title="How it works" lead="Request your International Driving Permit in minutes. Digital IDP by email. Print delivery is paused for now." />
       <section className="section">
         <div className="wrap">
           <ol className="road">

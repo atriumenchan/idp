@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { PLANS } from "@/lib/content";
-import { usdCentsFor, type ValidityYears } from "@/lib/pricing";
+import { RUSH_USD_CENTS, usdCentsFor, type ValidityYears } from "@/lib/pricing";
 import { moneyFromUsdCents, useCurrency } from "./currency";
 
 export default function Pricing() {
@@ -18,10 +18,10 @@ export default function Pricing() {
           </button>
         ))}
       </div>
-      <p className="note">12 month IDP validity. Choose how long your digital IDP stays on file. Amounts other than USD use the fixed rate table on this site.</p>
+      <p className="note">12 month IDP validity. Digital delivery only for now. Choose how long your digital IDP stays on file. Amounts other than USD use the fixed rate table on this site.</p>
       <div className="plans">
-        {PLANS.map((plan, index) => (
-          <article key={plan.id} className={`plan${index === 0 ? " plan--main" : ""}`}>
+        {PLANS.map((plan) => (
+          <article key={plan.id} className="plan plan--main">
             <h3>{plan.name}</h3>
             <p className="plan__kind">{plan.kind}</p>
             <p className="plan__price">{moneyFromUsdCents(usdCentsFor(plan.delivery, years), currency)}</p>
@@ -29,8 +29,9 @@ export default function Pricing() {
               {plan.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
+              <li>Need it in under 3 minutes? Add {moneyFromUsdCents(RUSH_USD_CENTS, currency)} at checkout</li>
             </ul>
-            <Link href={`/apply?delivery=${plan.delivery}&years=${years}`} className={`btn ${index === 0 ? "btn--primary" : "btn--quiet"}`}>
+            <Link href={`/apply?delivery=digital&years=${years}`} className="btn btn--primary">
               Start my application
             </Link>
           </article>

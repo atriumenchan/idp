@@ -17,12 +17,18 @@ export function isValidityYears(value: number): value is ValidityYears {
   return value === 1 || value === 2 || value === 3;
 }
 
-export function usdCentsFor(delivery: DeliveryType, years: ValidityYears) {
-  return USD_CENTS[delivery][years];
+export const RUSH_USD_CENTS = 1900;
+
+export function usdCentsFor(delivery: DeliveryType, years: ValidityYears, rush = false) {
+  return USD_CENTS[delivery][years] + (rush ? RUSH_USD_CENTS : 0);
 }
 
-export function planId(delivery: DeliveryType, years: ValidityYears) {
-  return `${delivery}_${years}`;
+export function planId(delivery: DeliveryType, years: ValidityYears, rush = false) {
+  return rush ? `${delivery}_${years}_rush` : `${delivery}_${years}`;
+}
+
+export function isRushPlan(plan: string) {
+  return plan.endsWith("_rush");
 }
 
 export function deliveryLabel(delivery: DeliveryType) {

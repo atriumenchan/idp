@@ -121,7 +121,7 @@ export default function Home() {
       <section className="section section--tint" id="pricing">
         <div className="wrap">
           <h2>Pricing and packages</h2>
-          <p className="lead">Choose print + digital or digital IDP. Both include 12 month validity and global acceptance.</p>
+          <p className="lead">Digital IDP only for now. 12 month validity and global acceptance. Need it in under 3 minutes? Add $19 at checkout.</p>
           <Pricing />
         </div>
       </section>
@@ -178,7 +178,7 @@ export default function Home() {
         <div className="wrap">
           <div className="banner__card">
             <h2>Get your International Driving Permit</h2>
-            <p>Drive legally abroad. Digital IDP in minutes, optional print booklet and card shipped free.</p>
+            <p>Drive legally abroad. Digital IDP by email. Need it in under 3 minutes? Add $19 at checkout.</p>
             <Link href="/apply" className="btn btn--primary">
               Start my application
             </Link>

@@ -3,7 +3,7 @@ export const PRODUCT_SHORT = "IDB";
 export const PRODUCT_FULL_NAME = "International Driving Bureau";
 
 export const PRODUCT_DESCRIPTION =
-  "Get your International Driving Permit online. Drive legally abroad in minutes with a digital and optional print IDP accepted in 120+ countries.";
+  "Get your International Driving Permit online. Drive legally abroad in minutes with a digital IDP accepted in 120+ countries.";
 
 export const BUY_NOTICE =
   "International Driving Bureau helps travelers obtain International Driving Permits for trips abroad. Carry your valid domestic licence together with your IDP.";
@@ -43,7 +43,7 @@ export const FEATURES = [
   { title: "12 languages included", body: "English, Spanish, French, German, Portuguese, Italian, Russian, Arabic, Chinese, Japanese, Hindi, and Korean." },
   { title: "Carry with your licence", body: "Always present your valid domestic licence together with your IDP." },
   { title: "3-minute application", body: "Request your IDP online in minutes from any device." },
-  { title: "Print + digital", body: "Digital IDP by email plus optional booklet and card shipped to you." },
+  { title: "Rush option", body: "Need the digital IDP in under 3 minutes? Add rush processing for an extra $19." },
 ];
 
 export const STEPS = [
@@ -57,7 +57,7 @@ export const STEPS = [
   },
   {
     title: "Access your digital permit",
-    body: "Receive your digital International Driving Permit by email. Add a print copy for physical IDP booklet and card.",
+    body: "Receive your digital International Driving Permit by email. Add rush processing if you need it in under 3 minutes.",
   },
 ];
 
@@ -84,11 +84,11 @@ export const FAQS = [
   },
   {
     q: "How fast will I receive my IDP?",
-    a: "Digital IDPs are typically sent within minutes of confirmed payment. Print copies are mailed to your address.",
+    a: "Digital IDPs are typically sent within minutes of confirmed payment. If you need it in under 3 minutes, add rush processing for an extra $19 at checkout.",
   },
   {
     q: "What is included in the IDP?",
-    a: "Your IDP includes a digital permit, validity for 12 months, 12 language pages, and optional print booklet and card.",
+    a: "Your IDP includes a digital permit, validity for 12 months, and 12 language pages. Print copies are not available right now.",
   },
   {
     q: "Is an IDP a replacement for my domestic licence?",
@@ -100,7 +100,7 @@ export const FAQS = [
   },
   {
     q: "What is the refund rule?",
-    a: "A refund is available before the digital IDP is downloaded, or within 14 days of payment if it has not been downloaded. Printed orders can be refunded before shipment.",
+    a: "A refund is available before the digital IDP is downloaded, or within 14 days of payment if it has not been downloaded.",
   },
   {
     q: "How do I check an order?",

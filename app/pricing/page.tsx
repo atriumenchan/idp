@@ -9,18 +9,18 @@ export const metadata: Metadata = { title: "Pricing" };
 export default function Page() {
   return (
     <>
-      <PageHead title="Pricing" lead="Print + Digital IDP or Digital IDP. 12 month validity, instant digital delivery, free shipping on print packages." />
+      <PageHead title="Pricing" lead="Digital IDP only for now. 12 month validity and email delivery. Need it in under 3 minutes? Add $19 at checkout." />
       <section className="section">
         <div className="wrap">
           <Pricing />
           <div className="rules">
             <div>
-              <h2>Shipping</h2>
-              <p>The printed card is posted to the address on the order. This site does not promise a delivery day. Status changes when the order is marked shipped.</p>
+              <h2>Delivery</h2>
+              <p>Orders are digital only right now. The file is emailed after payment. Rush processing for under 3 minutes is an optional extra.</p>
             </div>
             <div>
               <h2>Refunds</h2>
-              <p>Available before the file is downloaded, or within 14 days of payment if it has not been downloaded. Printed orders can be refunded before the card is marked shipped.</p>
+              <p>Available before the file is downloaded, or within 14 days of payment if it has not been downloaded.</p>
               <Link href="/refund">Read the refund rule</Link>
             </div>
             <div>
