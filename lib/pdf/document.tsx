@@ -12,9 +12,12 @@ export type TranslationPdfData = {
   validityYears: number;
   preparedOn: string;
   reference?: string;
+  verifyUrl?: string;
   fonts: Set<string>;
   portrait?: Buffer;
   portraitFormat?: "jpg" | "png";
+  qrCode?: Buffer;
+  licenceImages?: { label: string; data?: Buffer; format?: "jpg" | "png" }[];
 };
 
 const A5 = { width: 419.53, height: 595.28 };
@@ -58,14 +61,23 @@ const styles = StyleSheet.create({
   rowShade: { backgroundColor: "#f7f8fc" },
   rowLabel: { width: 122, fontSize: 8, color: MUTE },
   rowValue: { flex: 1, fontSize: 10.5 },
+  coverPhoto: { width: 70, height: 88, objectFit: "cover", borderRadius: 4, marginBottom: 14 },
+  scan: { marginBottom: 12 },
+  scanFrame: { height: 190, borderWidth: 1, borderColor: LINE, borderRadius: 6, padding: 4, justifyContent: "center", alignItems: "center" },
+  scanImage: { width: "100%", height: "100%", objectFit: "contain" },
   cardOuter: { flex: 1, alignItems: "center", justifyContent: "center" },
-  card: { width: 243, height: 153, backgroundColor: "#ffffff", borderWidth: 1, borderColor: LINE, borderRadius: 8, overflow: "hidden" },
+  card: { width: 250, height: 158, backgroundColor: "#ffffff", borderWidth: 1, borderColor: LINE, borderRadius: 8, overflow: "hidden" },
   cardBand: { backgroundColor: NAVY, paddingVertical: 6, paddingHorizontal: 10 },
   cardBandText: { color: "#ffffff", fontSize: 6.5, letterSpacing: 1 },
   cardStripe: { backgroundColor: BRAND, height: 2 },
-  cardBody: { padding: 10 },
-  cardName: { fontSize: 13, marginBottom: 6 },
-  cardLine: { fontSize: 8, marginTop: 2, color: MUTE },
+  cardBody: { padding: 8, flexDirection: "row", alignItems: "center" },
+  cardPhoto: { width: 46, height: 58, borderRadius: 3, objectFit: "cover", marginRight: 8, borderWidth: 0.5, borderColor: LINE },
+  cardMain: { flex: 1, paddingRight: 6 },
+  cardName: { fontSize: 11.5, marginBottom: 4 },
+  cardLine: { fontSize: 7, marginTop: 1.5, color: MUTE },
+  cardQr: { width: 52, height: 52, objectFit: "contain" },
+  mark: { width: 28, height: 28, borderRadius: 6, backgroundColor: BRAND, alignItems: "center", justifyContent: "center", marginRight: 10 },
+  markLetter: { color: "#ffffff", fontSize: 14, fontWeight: 700 },
   footer: { position: "absolute", left: 24, right: 24, bottom: 14, flexDirection: "row", justifyContent: "space-between", borderTopWidth: 0.8, borderTopColor: LINE, paddingTop: 6 },
   footerText: { fontSize: 6.5, color: MUTE },
 });
@@ -82,7 +94,12 @@ function Chrome({ font, reference }: { font: string; reference?: string }) {
   return (
     <View>
       <View style={styles.band}>
-        <Text style={[styles.bandName, { fontFamily: font }]}>{PDF_PRODUCT.toUpperCase()}</Text>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <View style={styles.mark}>
+            <Text style={[styles.markLetter, { fontFamily: font }]}>IDB</Text>
+          </View>
+          <Text style={[styles.bandName, { fontFamily: font }]}>{PDF_PRODUCT.toUpperCase()}</Text>
+        </View>
         {reference ? <Text style={[styles.bandRef, { fontFamily: font }]}>REF {reference}</Text> : null}
       </View>
       <View style={styles.stripe} />
@@ -94,7 +111,7 @@ function Footer({ font }: { font: string }) {
   return (
     <View style={styles.footer} fixed>
       <Text style={[styles.footerText, { fontFamily: font }]}>
-        {PDF_PRODUCT} · International Driving Permit. Valid with your domestic licence.
+        {PDF_PRODUCT} · International Driving Permit. Carry with your valid domestic licence.
       </Text>
       <Text
         style={[styles.footerText, { fontFamily: font }]}
@@ -127,10 +144,13 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
       <Page size={A5} style={[styles.page, { fontFamily: bodyFont }]}>
         <Chrome font={bodyFont} reference={data.reference} />
         <View style={styles.body}>
+          {data.portrait && data.portraitFormat ? (
+            <Image style={styles.coverPhoto} src={{ data: data.portrait, format: data.portraitFormat }} />
+          ) : null}
           <View style={styles.accent} />
           <Text style={styles.coverTitle}>International Driving Permit</Text>
           <Text style={styles.coverSub}>
-            ISO/IEC Version 2001 format. Present this permit together with your valid domestic driving licence abroad.
+            Multilingual IDP prepared from your valid domestic driving licence. Present this document together with that licence when you travel.
           </Text>
           <View style={styles.summary}>
             {summary.map(([label, value], index) => (
@@ -141,7 +161,7 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
             ))}
           </View>
           <Text style={styles.notice}>
-            Carry the original valid licence with this International Driving Permit. Valid for 12 months from issue unless otherwise stated.
+            Always carry your original valid domestic licence with this International Driving Permit. IDP validity follows your package and the expiry on your domestic licence.
           </Text>
         </View>
         <Footer font={bodyFont} />
@@ -173,11 +193,34 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
             <Text style={styles.fieldValue}>{data.licenceClass}</Text>
           </View>
           <Text style={styles.foot}>
-            Class is copied from the original licence. This IDP reflects the categories on your domestic licence.
+            Class categories are copied from your domestic licence. This IDP reflects the entitlements on that licence.
           </Text>
         </View>
         <Footer font={bodyFont} />
       </Page>
+
+      {data.licenceImages?.length ? (
+        <Page size={A5} style={[styles.page, { fontFamily: bodyFont }]}>
+          <Chrome font={bodyFont} reference={data.reference} />
+          <View style={styles.body}>
+            <Text style={styles.heading}>COPY OF THE ORIGINAL LICENCE</Text>
+            {data.licenceImages.map((image) => (
+              <View key={image.label} style={styles.scan} wrap={false}>
+                <Text style={styles.fieldLabel}>{image.label}</Text>
+                <View style={styles.scanFrame}>
+                  {image.data && image.format ? (
+                    <Image style={styles.scanImage} src={{ data: image.data, format: image.format }} />
+                  ) : (
+                    <Text style={styles.photoHint}>Supplied as a separate file that cannot be shown here.</Text>
+                  )}
+                </View>
+              </View>
+            ))}
+            <Text style={styles.foot}>Images supplied by the holder. They have not been verified.</Text>
+          </View>
+          <Footer font={bodyFont} />
+        </Page>
+      ) : null}
 
       {PDF_LANGUAGES.filter((language) => !["en"].includes(language.code)).map((language) => {
         const langFont = fontFor(language.font, data.fonts);
@@ -203,24 +246,37 @@ export function TranslationDocument({ data }: { data: TranslationPdfData }) {
       <Page size={A5} style={[styles.page, { fontFamily: bodyFont }]}>
         <Chrome font={bodyFont} reference={data.reference} />
         <View style={styles.body}>
-          <Text style={styles.heading}>PRINTED CARD</Text>
+          <Text style={styles.heading}>IDP CARD PREVIEW</Text>
           <View style={styles.cardOuter}>
             <View style={styles.card}>
               <View style={styles.cardBand}>
-                <Text style={styles.cardBandText}>{PDF_PRODUCT.toUpperCase()}</Text>
+                <Text style={styles.cardBandText}>{PDF_PRODUCT.toUpperCase()} · IDP</Text>
               </View>
               <View style={styles.cardStripe} />
               <View style={styles.cardBody}>
-                <Text style={styles.cardName}>{data.fullName}</Text>
-                <Text style={styles.cardLine}>{data.licenceCountry}</Text>
-                <Text style={styles.cardLine}>{data.licenceNumber}</Text>
-                <Text style={styles.cardLine}>Class {data.licenceClass}</Text>
-                <Text style={styles.cardLine}>Original expiry {data.expiryDate}</Text>
+                {data.portrait && data.portraitFormat ? (
+                  <Image style={styles.cardPhoto} src={{ data: data.portrait, format: data.portraitFormat }} />
+                ) : (
+                  <View style={[styles.cardPhoto, { backgroundColor: "#f0f2f8", alignItems: "center", justifyContent: "center" }]}>
+                    <Text style={styles.photoHint}>Photo</Text>
+                  </View>
+                )}
+                <View style={styles.cardMain}>
+                  <Text style={styles.cardName}>{data.fullName}</Text>
+                  <Text style={styles.cardLine}>{data.licenceCountry}</Text>
+                  <Text style={styles.cardLine}>No. {data.licenceNumber}</Text>
+                  <Text style={styles.cardLine}>Class {data.licenceClass}</Text>
+                  <Text style={styles.cardLine}>Expires {data.expiryDate}</Text>
+                </View>
+                {data.qrCode ? <Image style={styles.cardQr} src={{ data: data.qrCode, format: "png" }} /> : null}
               </View>
             </View>
           </View>
+          {data.verifyUrl ? (
+            <Text style={styles.foot}>QR opens your order file at {data.verifyUrl}. Scan to verify this digital IDP belongs to this order.</Text>
+          ) : null}
           <Text style={styles.foot}>
-            Card size is about 86 × 54 mm. It carries the same IDP details. Always carry your original domestic licence.
+            Printable card layout (about 86 × 54 mm). For reference only — your official file is the full PDF. Not a substitute for your domestic licence.
           </Text>
         </View>
         <Footer font={bodyFont} />

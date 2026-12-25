@@ -13,7 +13,7 @@ export const PDF_LANGUAGES = [
     licenceClass: "Licence class",
     issueDate: "Issue date",
     expiryDate: "Expiry date",
-    note: "International Driving Permit issued from a valid domestic driving licence.",
+    note: "International Driving Permit prepared from a valid domestic driving licence.",
   },
   {
     code: "es",

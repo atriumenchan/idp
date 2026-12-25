@@ -2,14 +2,15 @@ import "server-only";
 import { prisma } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { formatMoney } from "@/lib/currencies";
-import { orderReadyEmail } from "@/lib/email-templates";
+import { orderReadyEmail, orderReceivedEmail } from "@/lib/email-templates";
 import { orderNumber } from "@/lib/order-ref";
 import { deliveryLabel } from "@/lib/pricing";
-import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from "@/lib/copy";
+import { PRODUCT_NAME } from "@/lib/copy";
+import { qrPng } from "@/lib/pdf/qr";
 import { renderTranslationPdf } from "@/lib/pdf/render";
 import { newObjectKey, putPrivateObject, readPrivateObject, signedDownloadUrl } from "@/lib/storage";
 
-function portraitFormat(bytes: Buffer): "jpg" | "png" | undefined {
+function imageFormat(bytes: Buffer): "jpg" | "png" | undefined {
   if (bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8) return "jpg";
   if (bytes.length > 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "png";
   return undefined;
@@ -19,7 +20,13 @@ function day(value: Date) {
   return value.toISOString().slice(0, 10);
 }
 
-export async function ensureDocument(orderId: string, force = false) {
+function idpPdfFilename(fullName: string) {
+  const part = fullName.trim().split(/\s+/)[0] || "Customer";
+  const safe = part.replace(/[^a-zA-Z0-9-]/g, "") || "Customer";
+  return `IDP-${safe}.pdf`;
+}
+
+export async function ensureDocument(orderId: string, origin: string, force = false) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: { applicant: true, uploads: true, documents: { orderBy: { version: "desc" }, take: 1 } },
@@ -27,18 +34,21 @@ export async function ensureDocument(orderId: string, force = false) {
   if (!order?.applicant) throw new Error("Applicant details are missing");
   if (!force && order.documents[0]) return order.documents[0];
 
-  const portraitUpload = order.uploads.find((item) => item.type === "portrait");
-  let portrait: Buffer | undefined;
-  let portraitKind: "jpg" | "png" | undefined;
-  if (portraitUpload) {
+  const readImage = async (type: "licence_front" | "licence_back" | "portrait") => {
+    const upload = order.uploads.find((item) => item.type === type);
+    if (!upload) return {};
     try {
-      const bytes = await readPrivateObject(portraitUpload.storageKey);
-      portraitKind = portraitFormat(bytes);
-      if (portraitKind) portrait = bytes;
+      const data = await readPrivateObject(upload.storageKey);
+      const format = imageFormat(data);
+      return format ? { data, format } : {};
     } catch {
-      portrait = undefined;
+      return {};
     }
-  }
+  };
+  const [portrait, front, back] = await Promise.all([readImage("portrait"), readImage("licence_front"), readImage("licence_back")]);
+
+  const verifyUrl = `${origin}/order/${order.id}?token=${order.accessToken}`;
+  const qrCode = await qrPng(verifyUrl);
 
   const version = (order.documents[0]?.version ?? 0) + 1;
   const pdf = await renderTranslationPdf({
@@ -52,12 +62,36 @@ export async function ensureDocument(orderId: string, force = false) {
     validityYears: order.validityYears,
     preparedOn: day(new Date()),
     reference: orderNumber(order.id),
-    portrait,
-    portraitFormat: portraitKind,
+    verifyUrl,
+    portrait: portrait.data,
+    portraitFormat: portrait.format,
+    qrCode,
+    licenceImages: [
+      { label: "Front side", ...front },
+      { label: "Back side", ...back },
+    ],
   });
   const pdfKey = newObjectKey(order.id, `translation-v${version}.pdf`);
   await putPrivateObject(pdfKey, pdf, "application/pdf");
   return prisma.document.create({ data: { orderId: order.id, pdfKey, version } });
+}
+
+export async function emailOrderReceived(orderId: string, origin: string) {
+  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { applicant: true } });
+  if (!order) throw new Error("Order not found");
+  const pageUrl = `${origin}/order/${order.id}?token=${order.accessToken}`;
+  const message = orderReceivedEmail({
+    productName: PRODUCT_NAME,
+    name: order.applicant?.fullName || "there",
+    orderNumber: orderNumber(order.id),
+    packageLabel: deliveryLabel(order.deliveryType),
+    years: order.validityYears,
+    amount: formatMoney(order.amountCents, order.currency),
+    email: order.email,
+    pageUrl,
+    contactUrl: `${origin}/contact`,
+  });
+  return sendEmail({ to: order.email, ...message });
 }
 
 export async function emailLatestDocument(orderId: string, origin: string) {
@@ -66,22 +100,31 @@ export async function emailLatestDocument(orderId: string, origin: string) {
     include: { applicant: true, documents: { orderBy: { version: "desc" }, take: 1 } },
   });
   if (!order) throw new Error("Order not found");
-  const document = order.documents[0] ?? (await ensureDocument(orderId));
+  const document = order.documents[0] ?? (await ensureDocument(orderId, origin));
   const pageUrl = `${origin}/order/${order.id}?token=${order.accessToken}`;
   const fileUrl = await signedDownloadUrl(document.pdfKey, origin, 60 * 60);
+  const pdfBytes = await readPrivateObject(document.pdfKey);
   const message = orderReadyEmail({
     productName: PRODUCT_NAME,
     name: order.applicant?.fullName || "there",
     orderNumber: orderNumber(order.id),
-    packageLabel: deliveryLabel(order.deliveryType),
-    years: order.validityYears,
-    amount: formatMoney(order.amountCents, order.currency),
     pageUrl,
-    fileUrl,
     contactUrl: `${origin}/contact`,
-    description: PRODUCT_DESCRIPTION,
   });
-  const result = await sendEmail({ to: order.email, ...message });
+  const text = `${message.text}\n\nDownload link (expires in one hour):\n${fileUrl}`;
+  const result = await sendEmail({
+    to: order.email,
+    subject: message.subject,
+    text,
+    html: message.html,
+    attachments: [
+      {
+        filename: idpPdfFilename(order.applicant?.fullName || "Customer"),
+        content: pdfBytes,
+        contentType: "application/pdf",
+      },
+    ],
+  });
   if (result.ok) {
     await prisma.order.update({ where: { id: order.id }, data: { emailedAt: new Date() } });
   }
@@ -100,9 +143,10 @@ export async function fulfillCheckoutSession(sessionId: string, eventId: string)
     if (!order) throw new Error("No order matches this payment");
     if (order.status === "refunded") return { duplicate: false as const };
     if (order.status !== "ready" && order.status !== "shipped") {
-      await prisma.order.update({ where: { id: order.id }, data: { status: "paid" } });
-      await ensureDocument(order.id);
       const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000";
+      await prisma.order.update({ where: { id: order.id }, data: { status: "paid" } });
+      await emailOrderReceived(order.id, origin);
+      await ensureDocument(order.id, origin);
       await emailLatestDocument(order.id, origin);
       await prisma.order.update({ where: { id: order.id }, data: { status: "ready" } });
     }

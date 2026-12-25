@@ -24,7 +24,7 @@ export async function POST(req: Request, { params }: Params) {
       if (!["paid", "ready", "shipped", "failed"].includes(order.status)) {
         return jsonError("This order is not paid yet", 409);
       }
-      const document = await ensureDocument(order.id, true);
+      const document = await ensureDocument(order.id, requestOrigin(req), true);
       if (order.status === "paid" || order.status === "failed") {
         await prisma.order.update({ where: { id: order.id }, data: { status: "ready" } });
       }

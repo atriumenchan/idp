@@ -75,13 +75,12 @@ export default async function OrderPage({ params, searchParams }: Params) {
   const paid = PAID.includes(order.status);
   const ready = Boolean(latest) && paid;
   const waiting = query.paid === "1" && !ready && order.status !== "failed" && order.status !== "refunded";
-  const print = order.deliveryType === "print_digital";
   const years = `${order.validityYears} ${order.validityYears === 1 ? "year" : "years"}`;
   const title = ready ? "Your International Driving Permit is ready" : paid || waiting ? "Order confirmed" : order.status === "refunded" ? "Order refunded" : order.status === "failed" ? "We could not prepare your IDP" : "Waiting for payment";
   const lead = ready
     ? "Payment is confirmed and your file is ready to download."
     : paid || waiting
-      ? "Thank you for your order. Payment is confirmed and your file is being prepared."
+      ? "Thank you for your order. Payment is confirmed and your International Driving Permit is being processed."
       : order.status === "refunded"
         ? "This order has been refunded."
         : order.status === "failed"
@@ -124,7 +123,7 @@ export default async function OrderPage({ params, searchParams }: Params) {
               <dl>
                 <Item label="Licence issued in" value={order.applicant?.licenceCountry || order.licenceCountry || "Not provided"} />
                 <Item label="Destination country" value={order.destinationCountry || "Not provided"} />
-                <Item label="Package" value={deliveryLabel(order.deliveryType)} />
+                <Item label="Document type" value={deliveryLabel(order.deliveryType)} />
                 <Item label="Access period" value={years} />
               </dl>
             </div>
@@ -139,23 +138,23 @@ export default async function OrderPage({ params, searchParams }: Params) {
               <h3>Delivery information</h3>
               <ul className="oc__steps">
                 <li>
-                  <strong>Digital file</strong>
-                  <span>{ready ? "Ready to download from this page." : paid || waiting ? "Being prepared. This page refreshes on its own." : "Prepared after payment is confirmed."}</span>
+                  <strong>Estimated delivery</strong>
+                  <span>{ready ? "Your digital IDP is ready." : paid || waiting ? "Within minutes by email once processing completes." : "Prepared after payment is confirmed."}</span>
                 </li>
                 <li>
-                  <strong>Email</strong>
-                  <span>{order.emailedAt ? `A download link was emailed to ${order.email}.` : "The download is also available on this page whenever you return."}</span>
+                  <strong>Confirmation email</strong>
+                  <span>A processing email was sent to {order.email}.</span>
                 </li>
-                {print && (
-                  <li>
-                    <strong>Printed card</strong>
-                    <span>
-                      {order.status === "shipped"
-                        ? "Marked as shipped."
-                        : `Posted after the file is ready${order.shipCity ? ` to ${[order.shipCity, order.shipCountry].filter(Boolean).join(", ")}` : ""}.`}
-                    </span>
-                  </li>
-                )}
+                <li>
+                  <strong>Digital document</strong>
+                  <span>
+                    {ready
+                      ? "Download from this page or open the completion email with your PDF attached."
+                      : order.emailedAt
+                        ? `Your IDP was emailed to ${order.email}.`
+                        : "You will receive your PDF by email when it is ready."}
+                  </span>
+                </li>
               </ul>
             </div>
           </article>
